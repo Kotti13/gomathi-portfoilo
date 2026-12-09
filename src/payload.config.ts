@@ -1,12 +1,11 @@
-import fs from 'fs'
 import path from 'path'
-import { sqliteD1Adapter } from '@payloadcms/db-d1-sqlite'
+import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
-import { CloudflareContext, getCloudflareContext } from '@opennextjs/cloudflare'
-import { GetPlatformProxyOptions } from 'wrangler'
-import { r2Storage } from '@payloadcms/storage-r2'
+import sharp from 'sharp'
+import { cloudStoragePlugin } from '@payloadcms/plugin-cloud-storage'
+import { v2 as cloudinary } from 'cloudinary'
 
 // Collections
 import { Users } from './collections/Users'
@@ -28,89 +27,61 @@ import { AboutPage } from './globals/AboutPage'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
-const realpath = (value: string) => (fs.existsSync(value) ? fs.realpathSync(value) : undefined)
 
-const isCLI = process.argv.some(
-  (value) => realpath(value) && realpath(value)!.endsWith(path.join('payload', 'bin.js')),
-)
-const isProduction = process.env.NODE_ENV === 'production'
+// Configure Cloudinary once at module level
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME || '',
+  api_key: process.env.CLOUDINARY_API_KEY || '',
+  api_secret: process.env.CLOUDINARY_API_SECRET || '',
+})
 
-const createLog =
-  (level: string, fn: typeof console.log) =>
-  (objOrMsg: object | string, msg?: string) => {
-    if (typeof objOrMsg === 'string') {
-      fn(JSON.stringify({ level, msg: objOrMsg }))
-    } else {
-      fn(JSON.stringify({ level, ...objOrMsg, msg: msg ?? (objOrMsg as { msg?: string }).msg }))
-    }
-  }
-
-const cloudflareLogger = {
-  level: process.env.PAYLOAD_LOG_LEVEL || 'info',
-  trace: createLog('trace', console.debug),
-  debug: createLog('debug', console.debug),
-  info: createLog('info', console.log),
-  warn: createLog('warn', console.warn),
-  error: createLog('error', console.error),
-  fatal: createLog('fatal', console.error),
-  silent: () => {},
-} as any
-
-const cloudflare =
-  isCLI || !isProduction
-    ? await getCloudflareContextFromWrangler()
-    : await getCloudflareContext({ async: true })
+// Cloudinary adapter — returns GeneratedAdapter (no 'name' field)
+const cloudinaryAdapter = () => ({
+  generateURL: ({ filename: fname }: { filename: string }) => {
+    const cloudName = process.env.CLOUDINARY_CLOUD_NAME
+    return `https://res.cloudinary.com/${cloudName}/image/upload/gomathi-portfolio/${fname}`
+  },
+  handleUpload: async ({ data, file }: { data: any; file: { buffer: Buffer; mimeType: string; filename: string } }) => {
+    const result = await new Promise<{ secure_url: string; public_id: string }>((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        { folder: 'gomathi-portfolio', resource_type: 'auto', public_id: file.filename.replace(/\.[^/.]+$/, '') },
+        (error, result) => { if (error) reject(error); else resolve(result as any) },
+      )
+      stream.end(file.buffer)
+    })
+    return { ...data, url: result.secure_url, filename: result.public_id }
+  },
+  handleDelete: async ({ filename: fname }: { filename: string }) => {
+    await cloudinary.uploader.destroy(`gomathi-portfolio/${fname}`)
+  },
+  staticHandler: async () => { /* Cloudinary serves files directly */ },
+})
 
 export default buildConfig({
   admin: {
     user: Users.slug,
-    meta: {
-      title: 'Gomathi Portfolio — Admin',
-      description: 'Content management for Gomathi Muthu portfolio',
-    },
-    importMap: {
-      baseDir: path.resolve(dirname),
-    },
+    meta: { title: 'Gomathi Portfolio — Admin', description: 'Content management for Gomathi Muthu' },
+    importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [
-    Users,
-    Media,
-    Experience,
-    Activities,
-    LessonPlans,
-    Videos,
-    CaseStudies,
-    Qualifications,
-    CPD,
-    Downloads,
-    ContactSubmissions,
-  ],
+  collections: [Users, Media, Experience, Activities, LessonPlans, Videos, CaseStudies, Qualifications, CPD, Downloads, ContactSubmissions],
   globals: [SiteSettings, HomePage, AboutPage],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
-  typescript: {
-    outputFile: path.resolve(dirname, 'payload-types.ts'),
-  },
-  db: sqliteD1Adapter({ binding: cloudflare.env.D1 }),
-  logger: isProduction ? cloudflareLogger : undefined,
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
+  db: mongooseAdapter({ url: process.env.DATABASE_URI || '' }),
+  sharp,
   plugins: [
-    r2Storage({
-      bucket: cloudflare.env.R2,
+    cloudStoragePlugin({
       collections: {
-        media: true,
+        media: {
+          adapter: cloudinaryAdapter as any,
+          disableLocalStorage: true,
+          generateFileURL: ({ filename: fname }) =>
+            `https://res.cloudinary.com/${process.env.CLOUDINARY_CLOUD_NAME}/image/upload/gomathi-portfolio/${fname}`,
+        },
       },
     }),
   ],
   cors: [process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'].filter(Boolean),
   csrf: [process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'].filter(Boolean),
 })
-
-function getCloudflareContextFromWrangler(): Promise<CloudflareContext> {
-  return import(/* webpackIgnore: true */ `${'__wrangler'.replaceAll('_', '')}`).then(
-    ({ getPlatformProxy }) =>
-      getPlatformProxy({
-        environment: process.env.CLOUDFLARE_ENV,
-        remoteBindings: isProduction,
-      } satisfies GetPlatformProxyOptions),
-  )
-}

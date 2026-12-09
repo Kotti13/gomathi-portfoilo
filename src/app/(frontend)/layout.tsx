@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Questrial } from 'next/font/google'
 import '../globals.css'
 import { Navigation } from '@/components/navigation/Navigation'
 import { Footer } from '@/components/layout/Footer'
 import { getSiteSettings } from '@/lib/payload-api'
 
-const inter = Inter({
+// Questrial — exact font used in Fidora
+const questrial = Questrial({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: '400',
+  variable: '--font-questrial',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
 })
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,24 +19,18 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
     title: {
-      template: `%s — ${settings?.siteTitle || 'Gomathi Muthu'}`,
+      template: `%s | ${settings?.siteTitle || 'Gomathi Muthu'}`,
       default: settings?.siteTitle || 'Gomathi Muthu — Early Years & SEND Specialist',
     },
     description:
       settings?.siteDescription ||
-      'Early Years Education Specialist and SEND Practitioner. Dedicated to inclusive, child-centred learning environments.',
+      'Early Years Education Specialist and SEND Practitioner.',
     openGraph: {
       type: 'website',
       locale: 'en_GB',
       siteName: settings?.siteTitle || 'Gomathi Muthu',
     },
-    twitter: {
-      card: 'summary_large_image',
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
+    robots: { index: true, follow: true },
   }
 }
 
@@ -43,25 +38,20 @@ export default async function FrontendLayout({ children }: { children: React.Rea
   const settings = await getSiteSettings()
 
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={questrial.variable}>
       <head>
         <style>{`
-          :root {
-            --font-sans: ${inter.style.fontFamily}, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+          html, body {
+            font-family: var(--font-questrial), 'Questrial', sans-serif;
           }
         `}</style>
       </head>
       <body>
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
-
-        <Navigation settings={settings} />
-
+        <a href="#main-content" className="skip-link">Skip to main content</a>
+        <Navigation settings={settings} initialTheme="transparent" />
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
-
         <Footer settings={settings} />
       </body>
     </html>

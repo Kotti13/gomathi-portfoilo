@@ -1,6 +1,5 @@
 import React from 'react'
 import Link from 'next/link'
-import { Mail, Phone, MapPin, Linkedin, Download, ArrowUpRight, ArrowRight } from 'lucide-react'
 
 interface FooterProps {
   settings: any
@@ -9,226 +8,266 @@ interface FooterProps {
 export function Footer({ settings }: FooterProps) {
   const year = new Date().getFullYear()
   const name = settings?.profileName || 'Gomathi Muthu'
-  const role = settings?.profileRole || 'Early Years & SEND Education Specialist'
+  const email = settings?.email
+  const phone = settings?.phone
+  const location = settings?.location
+  const linkedin = settings?.linkedin
 
   const navLinks = [
-    { href: '/about', label: 'About' },
-    { href: '/experience', label: 'Experience' },
-    { href: '/activities', label: 'Activities' },
-    { href: '/lesson-plans', label: 'Lesson Plans' },
-    { href: '/videos', label: 'Videos' },
-    { href: '/case-studies', label: 'Case Studies' },
+    { href: '/about',          label: 'About' },
+    { href: '/experience',     label: 'Experience' },
+    { href: '/activities',     label: 'Activities' },
+    { href: '/lesson-plans',   label: 'Lesson Plans' },
     { href: '/qualifications', label: 'Qualifications' },
-    { href: '/cpd', label: 'CPD' },
-    { href: '/downloads', label: 'Downloads' },
-    { href: '/contact', label: 'Contact' },
+    { href: '/contact',        label: 'Contact' },
   ]
 
   return (
-    <footer
-      role="contentinfo"
-      style={{ backgroundColor: 'hsl(var(--background-darker))' }}
-    >
-      {/* Top CTA strip */}
-      <div
-        style={{ borderBottom: '1px solid hsl(var(--border-dark))' }}
+    <>
+      {/* ── Desktop Footer — fidora exact ── */}
+      <footer
+        id="footer"
+        style={{
+          position: 'relative',
+          overflow: 'hidden',
+          background: '#1d1d1d',
+          color: 'white',
+          /* paddingBottom leaves room for the brand text to peek out */
+          paddingBottom: 'clamp(140px, 20vw, 300px)',
+        }}
+        className="hidden md:block"
       >
-        <div className="container-custom py-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-          <div>
-            <p
-              className="text-xs font-semibold uppercase tracking-widest mb-3"
-              style={{ color: 'hsl(0 0% 40%)' }}
-            >
-              Open to opportunities
-            </p>
-            <h2
-              className="text-2xl lg:text-3xl font-800 leading-tight tracking-tight"
-              style={{ fontWeight: 800, color: 'hsl(var(--foreground-dark))' }}
-            >
-              Let's work together.
-            </h2>
-          </div>
-          <Link
-            href="/contact"
-            className="flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold no-underline transition-opacity hover:opacity-80 shrink-0"
+        {/* Giant brand text — behind everything, z-index 0 */}
+        <div
+          style={{
+            pointerEvents: 'none',
+            position: 'absolute',
+            bottom: 0,
+            left: '50%',
+            width: '100vw',
+            transform: 'translateX(-50%)',
+            overflow: 'hidden',
+            height: 'clamp(140px, 20vw, 300px)',
+            zIndex: 0,
+          }}
+        >
+          <p
             style={{
-              backgroundColor: 'hsl(var(--foreground-dark))',
-              color: 'hsl(var(--background-darker))',
+              position: 'absolute',
+              bottom: 0,
+              left: '50%',
+              transform: 'translateX(-50%)',
+              fontSize: 'clamp(200px, 30vw, 500px)',
+              fontWeight: 400,
+              lineHeight: 1,
+              color: 'white',
+              opacity: 0.15,
+              whiteSpace: 'nowrap',
+              userSelect: 'none',
+              margin: 0,
             }}
           >
-            Contact us
-            <span
-              className="w-5 h-5 rounded-full flex items-center justify-center"
-              style={{ backgroundColor: 'hsl(0 0% 20%)' }}
-            >
-              <ArrowRight size={10} />
-            </span>
-          </Link>
+            {name.split(' ')[0]}
+          </p>
         </div>
-      </div>
 
-      {/* Main footer body */}
-      <div className="container-custom py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+        {/* Content — z-index above brand text */}
+        <div style={{
+          position: 'relative', zIndex: 10,
+          width: '100%', maxWidth: 'min(90%, 1200px)',
+          margin: '0 auto', paddingTop: '6rem',
+          padding: '6rem 1.5rem 0',
+        }}>
 
-          {/* Brand column */}
-          <div className="lg:col-span-2">
-            {/* Logo text */}
-            <div className="flex items-center gap-0 mb-5">
-              <span
-                className="text-base font-bold tracking-tight"
-                style={{ color: 'hsl(var(--foreground-dark))' }}
-              >
-                {name.split(' ')[0]}
-              </span>
-              <span
-                className="w-1.5 h-1.5 rounded-full ml-0.5 mb-3 inline-block"
-                style={{ backgroundColor: 'hsl(var(--accent))' }}
-                aria-hidden="true"
-              />
+          {/* Top section */}
+          <div style={{
+            marginBottom: '4rem', display: 'flex',
+            flexDirection: 'column', alignItems: 'flex-start',
+            justifyContent: 'space-between', gap: '3rem',
+          }}
+            className="md:flex-row"
+          >
+            <div style={{ maxWidth: 408, fontSize: 'clamp(20px, 2.5vw, 30px)', lineHeight: '45px', color: 'white' }}>
+              {name} — dedicated to creating inclusive, nurturing learning environments.
             </div>
 
-            <p
-              className="text-xs uppercase tracking-widest mb-5"
-              style={{ color: 'hsl(0 0% 38%)' }}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '4rem' }}
+              className="md:flex-row md:gap-[89px]"
             >
-              {role}
-            </p>
-
-            <p
-              className="text-sm leading-relaxed max-w-sm mb-7"
-              style={{ color: 'hsl(0 0% 42%)' }}
-            >
-              Dedicated to creating inclusive, nurturing learning environments where every child can
-              thrive. Specialising in Early Years Education, SEND support, and child-centred
-              curriculum design.
-            </p>
-
-            {/* Contact details */}
-            <div className="flex flex-col gap-2.5">
-              {settings?.email && (
-                <a
-                  href={`mailto:${settings.email}`}
-                  className="flex items-center gap-2.5 text-sm no-underline transition-opacity hover:opacity-80"
-                  style={{ color: 'hsl(0 0% 45%)' }}
-                >
-                  <Mail size={13} strokeWidth={1.5} />
-                  {settings.email}
-                </a>
-              )}
-              {settings?.phone && (
-                <a
-                  href={`tel:${settings.phone}`}
-                  className="flex items-center gap-2.5 text-sm no-underline transition-opacity hover:opacity-80"
-                  style={{ color: 'hsl(0 0% 45%)' }}
-                >
-                  <Phone size={13} strokeWidth={1.5} />
-                  {settings.phone}
-                </a>
-              )}
-              {settings?.location && (
-                <div
-                  className="flex items-center gap-2.5 text-sm"
-                  style={{ color: 'hsl(0 0% 45%)' }}
-                >
-                  <MapPin size={13} strokeWidth={1.5} />
-                  {settings.location}
+              {/* Navigate */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                <p style={{ fontSize: 20, lineHeight: '18px', color: 'white', margin: 0 }}>NAVIGATE</p>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      style={{ fontSize: 18, lineHeight: '27px', color: 'rgba(255,255,255,0.68)', transition: 'color 0.2s', whiteSpace: 'nowrap' }}
+                      className="hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
                 </div>
-              )}
+              </div>
+
+              {/* Connect */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                <p style={{ fontSize: 20, lineHeight: '18px', color: 'white', margin: 0 }}>CONNECT</p>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                  {linkedin && (
+                    <a href={linkedin} target="_blank" rel="noopener noreferrer"
+                      style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 18, color: 'rgba(255,255,255,0.66)', whiteSpace: 'nowrap', transition: 'color 0.2s' }}
+                      className="hover:text-white"
+                    >
+                      <svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19.25 0H2.75A2.75 2.75 0 000 2.75v16.5A2.75 2.75 0 002.75 22h16.5A2.75 2.75 0 0022 19.25V2.75A2.75 2.75 0 0019.25 0zM7.333 18.333H4.583V8.25h2.75v10.083zM5.958 7.04a1.604 1.604 0 110-3.207 1.604 1.604 0 010 3.207zm12.375 11.293h-2.75v-5.5c0-1.375-.413-2.063-1.512-2.063-1.238 0-1.863.834-1.863 2.063v5.5h-2.75V8.25h2.75v1.237C12.76 8.526 13.75 8.25 15.125 8.25c2.063 0 3.208 1.238 3.208 3.78v6.303z"/>
+                      </svg>
+                      LinkedIn
+                    </a>
+                  )}
+                  {settings?.cvFile && (
+                    <a href={settings.cvFile?.url || '/downloads'} download
+                      style={{ fontSize: 18, color: 'rgba(255,255,255,0.66)', whiteSpace: 'nowrap', transition: 'color 0.2s' }}
+                      className="hover:text-white"
+                    >
+                      Download CV
+                    </a>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Navigation links */}
-          <div>
-            <h3
-              className="text-xs font-semibold uppercase tracking-widest mb-6"
-              style={{ color: 'hsl(0 0% 38%)' }}
-            >
-              Navigate
-            </h3>
-            <ul className="flex flex-col gap-2.5 list-none p-0 m-0">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm no-underline transition-opacity hover:opacity-80"
-                    style={{ color: 'hsl(0 0% 52%)' }}
+          {/* Contact row */}
+          {(phone || email || location) && (
+            <div style={{ marginTop: '4rem', marginBottom: '4rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 18, fontSize: 16, color: 'white' }}>
+                {phone && <p style={{ margin: 0, whiteSpace: 'nowrap' }}>{phone}</p>}
+                {email && <p style={{ margin: 0, whiteSpace: 'nowrap' }}>{email}</p>}
+                {location && <p style={{ margin: 0, maxWidth: 307, lineHeight: '23px' }}>{location}</p>}
+              </div>
+            </div>
+          )}
+
+          {/* Bottom bar — Terms + Copyright */}
+          <div style={{
+            marginBottom: '4rem', display: 'flex',
+            flexDirection: 'column', alignItems: 'flex-start',
+            gap: '6rem',
+          }}
+            className="sm:flex-row sm:items-end sm:justify-end"
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexShrink: 0, whiteSpace: 'nowrap' }}>
+              <Link href="/downloads" style={{ fontSize: 20, color: 'white', letterSpacing: '-0.44px', transition: 'color 0.2s' }} className="hover:opacity-80">
+                Downloads
+              </Link>
+              <span style={{ width: 1, height: 22, background: 'rgba(255,255,255,0.35)' }} />
+              <Link href="/contact" style={{ fontSize: 20, color: 'white', letterSpacing: '-0.44px', transition: 'color 0.2s' }} className="hover:opacity-80">
+                Contact
+              </Link>
+            </div>
+            <div style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)', textAlign: 'right', flexShrink: 0 }}>
+              <p style={{ margin: 0, whiteSpace: 'nowrap' }}>© {year} {name}.</p>
+              <p style={{ margin: 0, whiteSpace: 'nowrap' }}>All Rights Reserved.</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <footer
+        id="footer-mobile"
+        style={{
+          position: 'relative', overflow: 'hidden',
+          background: '#1d1d1d',
+          paddingBottom: '7rem',
+        }}
+        className="block md:hidden"
+      >
+        {/* Giant brand text behind content */}
+        <div
+          style={{
+            pointerEvents: 'none',
+            position: 'absolute',
+            bottom: 0, left: '50%',
+            transform: 'translateX(-50%)',
+            width: '100vw', height: 100,
+            overflow: 'hidden', zIndex: 0,
+          }}
+        >
+          <p
+            style={{
+              position: 'absolute', bottom: 0,
+              left: '50%', transform: 'translateX(-50%)',
+              fontSize: 160, fontWeight: 400, lineHeight: 1,
+              color: 'white', opacity: 0.15,
+              whiteSpace: 'nowrap', userSelect: 'none', margin: 0,
+            }}
+          >
+            {name.split(' ')[0]}
+          </p>
+        </div>
+
+        <div style={{ position: 'relative', zIndex: 10, padding: '2.875rem 2.1875rem 2rem' }}>
+          <p style={{ marginBottom: '4rem', maxWidth: 252, fontSize: 20, lineHeight: '27px', color: 'white' }}>
+            {name} — creating inclusive, nurturing learning environments.
+          </p>
+
+          {/* Nav + Connect row */}
+          <div style={{ marginBottom: '4rem', display: 'flex', justifyContent: 'flex-end', gap: 27 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+              <p style={{ fontSize: 16, color: 'white', margin: 0 }}>NAVIGATE</p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                {navLinks.slice(0, 5).map((link) => (
+                  <Link key={link.href} href={link.href}
+                    style={{ fontSize: 14, color: 'rgba(255,255,255,0.68)' }}
+                    className="hover:text-white transition-colors"
                   >
                     {link.label}
                   </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Connect */}
-          <div>
-            <h3
-              className="text-xs font-semibold uppercase tracking-widest mb-6"
-              style={{ color: 'hsl(0 0% 38%)' }}
-            >
-              Connect
-            </h3>
-            <div className="flex flex-col gap-3.5">
-              {settings?.linkedin && (
-                <a
-                  href={settings.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 text-sm no-underline transition-opacity hover:opacity-80"
-                  style={{ color: 'hsl(0 0% 52%)' }}
-                >
-                  <Linkedin size={13} strokeWidth={1.5} />
-                  LinkedIn Profile
-                  <ArrowUpRight size={11} style={{ color: 'hsl(0 0% 35%)' }} />
-                </a>
-              )}
-              {settings?.cvFile && (
-                <a
-                  href={settings.cvFile?.url || '/downloads'}
-                  download
-                  className="flex items-center gap-2.5 text-sm no-underline transition-opacity hover:opacity-80"
-                  style={{ color: 'hsl(0 0% 52%)' }}
-                >
-                  <Download size={13} strokeWidth={1.5} />
-                  Download CV
-                </a>
-              )}
-              <Link
-                href="/contact"
-                className="flex items-center gap-2.5 text-sm no-underline transition-opacity hover:opacity-80"
-                style={{ color: 'hsl(0 0% 52%)' }}
-              >
-                <Mail size={13} strokeWidth={1.5} />
-                Get in Touch
-              </Link>
+                ))}
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+              <p style={{ fontSize: 16, color: 'white', margin: 0 }}>CONNECT</p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                {linkedin && (
+                  <a href={linkedin} target="_blank" rel="noopener noreferrer"
+                    style={{ fontSize: 14, color: 'rgba(255,255,255,0.66)', whiteSpace: 'nowrap' }}
+                    className="hover:text-white transition-colors"
+                  >
+                    LinkedIn
+                  </a>
+                )}
+                {email && (
+                  <a href={`mailto:${email}`}
+                    style={{ fontSize: 14, color: 'rgba(255,255,255,0.66)', whiteSpace: 'nowrap' }}
+                    className="hover:text-white transition-colors"
+                  >
+                    Email
+                  </a>
+                )}
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Bottom bar */}
-        <div
-          className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-14 pt-7"
-          style={{ borderTop: '1px solid hsl(var(--border-dark))' }}
-        >
-          <p className="text-xs" style={{ color: 'hsl(0 0% 32%)' }}>
-            © {year} {name}. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6">
-            <Link
-              href="/sitemap.xml"
-              className="text-xs no-underline transition-opacity hover:opacity-80"
-              style={{ color: 'hsl(0 0% 32%)' }}
-            >
-              Sitemap
+          {/* Copyright */}
+          <div style={{ marginBottom: '4rem', fontSize: 16, lineHeight: '28px', color: 'rgba(255,255,255,0.7)' }}>
+            <p style={{ margin: 0 }}>© {year} {name}.</p>
+            <p style={{ margin: 0 }}>All Rights Reserved.</p>
+          </div>
+
+          {/* Legal links */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+            <Link href="/downloads" style={{ fontSize: 18, color: 'white', paddingRight: 18, borderRight: '1px solid rgba(255,255,255,0.35)' }}>
+              Downloads
             </Link>
-            <span style={{ color: 'hsl(0 0% 22%)' }}>·</span>
-            <span className="text-xs" style={{ color: 'hsl(0 0% 32%)' }}>
-              Built with care
-            </span>
+            <Link href="/contact" style={{ fontSize: 18, color: 'white' }}>
+              Contact
+            </Link>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   )
 }

@@ -2,140 +2,67 @@ import type { Metadata } from 'next'
 import { getSiteSettings } from '@/lib/payload-api'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { ContactForm } from '@/components/forms/ContactForm'
-import { Mail, Phone, MapPin, Linkedin, Globe } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description:
-    'Get in touch with Gomathi Muthu for teaching, consultancy, or collaboration opportunities.',
+  description: 'Get in touch with Gomathi Muthu for teaching, consultancy, or collaboration opportunities.',
 }
 
 export default async function ContactPage() {
   const settings = await getSiteSettings()
 
   const contactItems = [
-    settings?.email && {
-      href: `mailto:${settings.email}`,
-      icon: Mail,
-      label: 'Email',
-      value: settings.email,
-      external: false,
-    },
-    settings?.phone && {
-      href: `tel:${settings.phone}`,
-      icon: Phone,
-      label: 'Phone',
-      value: settings.phone,
-      external: false,
-    },
-    settings?.linkedin && {
-      href: settings.linkedin,
-      icon: Linkedin,
-      label: 'LinkedIn',
-      value: 'Connect on LinkedIn',
-      external: true,
-    },
-    settings?.location && {
-      href: null,
-      icon: MapPin,
-      label: 'Location',
-      value: settings.location,
-      external: false,
-    },
+    settings?.email    && { label: 'Email',    value: settings.email,    href: `mailto:${settings.email}` },
+    settings?.phone    && { label: 'Phone',    value: settings.phone,    href: `tel:${settings.phone}` },
+    settings?.linkedin && { label: 'LinkedIn', value: 'Connect on LinkedIn', href: settings.linkedin, external: true },
+    settings?.location && { label: 'Location', value: settings.location, href: null },
   ].filter(Boolean) as any[]
 
   return (
     <>
-      <PageHeader
-        eyebrow="Get in Touch"
-        title="Contact"
-        description="I'd love to hear about your school, programme, or collaboration opportunity."
-      />
+      <PageHeader eyebrow="Get in Touch" title="Contact" description="I'd love to hear about your school, programme, or collaboration opportunity." />
 
-      <div className="container-custom py-16 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 max-w-5xl">
-
-          {/* Contact info */}
-          <div>
-            <h2
-              className="text-xl font-semibold mb-8"
-              style={{ color: 'hsl(var(--foreground))' }}
-            >
-              Ways to Connect
-            </h2>
-
-            <div className="flex flex-col gap-3 mb-10">
-              {contactItems.map((item, i) =>
-                item.href ? (
-                  <a
-                    key={i}
-                    href={item.href}
-                    target={item.external ? '_blank' : undefined}
-                    rel={item.external ? 'noopener noreferrer' : undefined}
-                    className="service-card no-underline group"
-                  >
-                    <div className="icon-box shrink-0">
-                      <item.icon size={17} strokeWidth={1.5} />
+      <section style={{ background: 'white', padding: '6rem 0' }}>
+        <div className="container mx-auto px-6" style={{ maxWidth: '1200px' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 max-w-4xl">
+            <div>
+              <h2 style={{ fontSize: 32, fontWeight: 400, color: '#1d1d1d', marginBottom: '2.5rem' }}>Ways to Connect</h2>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2.5rem' }}>
+                {contactItems.map((item: any, i: number) => (
+                  item.href ? (
+                    <a key={i} href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined}
+                      style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', padding: '1.25rem', background: '#f6f6f6', borderBottom: '1px solid #d1d5dc' }}
+                      className="hover:opacity-70 transition-opacity"
+                    >
+                      <div>
+                        <p style={{ fontSize: 12, textTransform: 'uppercase' as const, letterSpacing: '0.08em', color: '#9c9c9c', margin: '0 0 4px' }}>{item.label}</p>
+                        <p style={{ fontSize: 16, color: '#1d1d1d', margin: 0 }}>{item.value}</p>
+                      </div>
+                    </a>
+                  ) : (
+                    <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', padding: '1.25rem', background: '#f6f6f6', borderBottom: '1px solid #d1d5dc' }}>
+                      <div>
+                        <p style={{ fontSize: 12, textTransform: 'uppercase' as const, letterSpacing: '0.08em', color: '#9c9c9c', margin: '0 0 4px' }}>{item.label}</p>
+                        <p style={{ fontSize: 16, color: '#1d1d1d', margin: 0 }}>{item.value}</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-metadata mb-0.5">{item.label}</p>
-                      <p
-                        className="text-sm font-medium transition-opacity group-hover:opacity-70"
-                        style={{ color: 'hsl(var(--foreground))' }}
-                      >
-                        {item.value}
-                      </p>
-                    </div>
-                  </a>
-                ) : (
-                  <div key={i} className="service-card">
-                    <div className="icon-box shrink-0">
-                      <item.icon size={17} strokeWidth={1.5} />
-                    </div>
-                    <div>
-                      <p className="text-metadata mb-0.5">{item.label}</p>
-                      <p className="text-sm font-medium" style={{ color: 'hsl(var(--foreground))' }}>
-                        {item.value}
-                      </p>
-                    </div>
-                  </div>
-                ),
+                  )
+                ))}
+              </div>
+              {settings?.internationalStatement && (
+                <div style={{ background: '#f6f6f6', padding: '1.5rem' }}>
+                  <h3 style={{ fontSize: 16, fontWeight: 400, color: '#1d1d1d', marginBottom: '0.75rem' }}>International Opportunities</h3>
+                  <p style={{ fontSize: 16, color: '#6c6c6c', margin: 0, lineHeight: '1.65' }}>{settings.internationalStatement}</p>
+                </div>
               )}
             </div>
-
-            {/* International note */}
-            <div
-              className="rounded-xl p-5 border"
-              style={{
-                backgroundColor: 'hsl(var(--background-muted))',
-                borderColor: 'hsl(var(--border))',
-              }}
-            >
-              <div className="flex items-center gap-2 mb-2">
-                <Globe size={14} strokeWidth={1.5} style={{ color: 'hsl(var(--foreground-muted))' }} />
-                <h3 className="text-sm font-semibold" style={{ color: 'hsl(var(--foreground))' }}>
-                  International Opportunities
-                </h3>
-              </div>
-              <p className="text-sm leading-relaxed" style={{ color: 'hsl(var(--foreground-muted))' }}>
-                {settings?.internationalStatement ||
-                  'Open to teaching, consultancy, and curriculum development opportunities internationally.'}
-              </p>
+            <div>
+              <h2 style={{ fontSize: 32, fontWeight: 400, color: '#1d1d1d', marginBottom: '2.5rem' }}>Send a Message</h2>
+              <ContactForm />
             </div>
           </div>
-
-          {/* Contact form */}
-          <div>
-            <h2
-              className="text-xl font-semibold mb-8"
-              style={{ color: 'hsl(var(--foreground))' }}
-            >
-              Send a Message
-            </h2>
-            <ContactForm />
-          </div>
         </div>
-      </div>
+      </section>
     </>
   )
 }

@@ -1,94 +1,92 @@
-import React from 'react'
-import { Heart, Lightbulb, Users, Shield, Star, Globe } from 'lucide-react'
+'use client'
 
-const iconMap: Record<string, React.ElementType> = {
-  Heart, Lightbulb, Users, Shield, Star, Globe,
-}
+import React, { useEffect } from 'react'
 
 const DEFAULT_VALUES = [
-  {
-    value: 'Every child deserves to be seen',
-    description:
-      'I believe every child brings unique strengths and deserves a practitioner who truly sees, hears, and responds to them as an individual.',
-    icon: 'Heart',
-  },
-  {
-    value: 'Inclusion is not an afterthought',
-    description:
-      'Inclusive practice is woven into everything — the environment, the curriculum, the relationships, and the daily routines.',
-    icon: 'Users',
-  },
-  {
-    value: 'Play is the highest form of learning',
-    description:
-      'Children learn best through meaningful play, exploration, and discovery. My role is to create the conditions for this to happen.',
-    icon: 'Lightbulb',
-  },
-  {
-    value: 'Relationships are everything',
-    description:
-      'Strong partnerships with children, families, and colleagues are the foundation of excellent early years practice.',
-    icon: 'Globe',
-  },
+  { value: 'Every child deserves to be seen', description: 'I believe every child brings unique strengths and deserves a practitioner who truly sees and responds to them as an individual.', num: '01' },
+  { value: 'Inclusion is not an afterthought', description: 'Inclusive practice is woven into everything — the environment, the curriculum, the relationships, and the daily routines.', num: '02' },
+  { value: 'Play is the highest form of learning', description: 'Children learn best through meaningful play, exploration, and discovery. My role is to create the conditions for this to happen.', num: '03' },
+  { value: 'Relationships are everything', description: 'Strong partnerships with children, families, and colleagues are the foundation of excellent early years practice.', num: '04' },
 ]
 
-interface ValuesSectionProps {
-  homePage: any
-}
+interface ValuesSectionProps { homePage: any }
 
 export function ValuesSection({ homePage }: ValuesSectionProps) {
-  const title = homePage?.valuesTitle || 'Professional Values'
   const values = homePage?.values?.length > 0 ? homePage.values : DEFAULT_VALUES
 
+  useEffect(() => {
+    let ctx: any
+    ;(async () => {
+      const { gsap } = await import('gsap')
+      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
+      gsap.registerPlugin(ScrollTrigger)
+      ctx = gsap.context(() => {
+        gsap.from('.value-card', {
+          y: 30, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out',
+          scrollTrigger: { trigger: '#values-section', start: 'top 75%' },
+        })
+      })
+    })()
+    return () => ctx?.revert()
+  }, [])
+
   return (
+    /* fidora KeyBenefits bg: #F6F6F6, dividers between items */
     <section
-      aria-labelledby="values-heading"
-      style={{ backgroundColor: 'hsl(var(--background))' }}
+      id="values-section"
+      style={{ background: '#F6F6F6', padding: '6rem 0', minHeight: '100vh', display: 'flex', alignItems: 'center' }}
     >
-      <div className="container-custom py-20 lg:py-28">
-        {/* Header */}
-        <div className="mb-12 text-center">
-          <span className="section-chip mb-5 mx-auto block w-fit">What I Believe</span>
-          <h2
-            id="values-heading"
-            className="text-section-heading"
-            style={{ color: 'hsl(var(--foreground))' }}
+      <div className="container mx-auto px-6" style={{ maxWidth: '1200px' }}>
+        {/* Header — fidora KeyBenefits style: badge left, title right */}
+        <div
+          className="mb-14 grid grid-cols-1 items-start gap-6"
+          style={{ gridTemplateColumns: 'auto 1fr' }}
+        >
+          <div className="badge-dark">What I Believe</div>
+          <div
+            style={{
+              maxWidth: 450, fontSize: 'clamp(28px, 4vw, 40px)',
+              fontWeight: 400, lineHeight: 1.35, color: '#1d1d1d',
+              justifySelf: 'end',
+            }}
           >
-            {title}
-          </h2>
+            {homePage?.valuesTitle || 'Professional Values'}
+          </div>
         </div>
 
-        {/* 2-col card grid — centred */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+        {/* Values — fidora KeyBenefits grid with dividers */}
+        <div
+          className="grid grid-cols-1 items-start gap-y-8 lg:grid-cols-4"
+          style={{ gap: '3.9375rem' }}
+        >
           {values.map((item: any, i: number) => {
-            const Icon = item.icon ? iconMap[item.icon] : Heart
+            const isLast = i === values.length - 1
             return (
-              <div
-                key={i}
-                className="rounded-xl p-6 border"
-                style={{
-                  backgroundColor: 'hsl(var(--background-card))',
-                  borderColor: 'hsl(var(--border))',
-                }}
-              >
-                <div className="icon-box mb-4">
-                  {Icon && <Icon size={20} strokeWidth={1.5} />}
+              <React.Fragment key={i}>
+                <div className="value-card" style={{ display: 'grid', gap: 20 }}>
+                  <div style={{ fontSize: 42, fontWeight: 400, color: '#1d1d1d', lineHeight: 1 }}>
+                    {item.num || `0${i + 1}`}
+                  </div>
+                  <div style={{ display: 'grid', gap: 10 }}>
+                    <h3 style={{ fontSize: 'clamp(18px, 2vw, 26px)', fontWeight: 400, color: '#1d1d1d', margin: 0, lineHeight: 1.35 }}>
+                      {item.value}
+                    </h3>
+                    {item.description && (
+                      <p style={{ fontSize: 16, color: 'rgba(61,61,61,0.6)', lineHeight: 1.65, margin: 0 }}>
+                        {item.description}
+                      </p>
+                    )}
+                  </div>
                 </div>
-                <h3
-                  className="text-base font-semibold mb-2"
-                  style={{ color: 'hsl(var(--foreground))' }}
-                >
-                  {item.value}
-                </h3>
-                {item.description && (
-                  <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: 'hsl(var(--foreground-muted))' }}
-                  >
-                    {item.description}
-                  </p>
+                {/* Fidora: divider between items */}
+                {!isLast && (
+                  <div
+                    className="hidden lg:block"
+                    style={{ width: 1, height: 230, background: '#dbdbdb', alignSelf: 'start', marginTop: 8 }}
+                    aria-hidden="true"
+                  />
                 )}
-              </div>
+              </React.Fragment>
             )
           })}
         </div>

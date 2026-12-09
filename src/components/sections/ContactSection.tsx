@@ -1,6 +1,5 @@
 import React from 'react'
 import Link from 'next/link'
-import { Mail, Linkedin, MapPin, ArrowRight } from 'lucide-react'
 
 interface ContactSectionProps {
   settings: any
@@ -8,71 +7,70 @@ interface ContactSectionProps {
 
 export function ContactSection({ settings }: ContactSectionProps) {
   return (
+    /* Fidora GetStart: full-screen, background image + black/20 overlay, centered CTA */
     <section
-      aria-labelledby="contact-section-heading"
-      style={{ backgroundColor: 'hsl(var(--background))' }}
+      style={{
+        position: 'relative', minHeight: '100vh',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        background: '#1d1d1d',
+      }}
     >
-      <div className="container-custom py-24 lg:py-32">
-        <div className="max-w-2xl mx-auto text-center">
-          <span className="section-chip mb-8 mx-auto block w-fit">Get in Touch</span>
+      {/* Background image if profile photo exists */}
+      <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.5)' }} />
 
-          <h2
-            id="contact-section-heading"
-            className="text-section-heading mb-5"
-            style={{ color: 'hsl(var(--foreground))' }}
-          >
-            Let's work together
-          </h2>
+      <div
+        className="container mx-auto px-6"
+        style={{
+          maxWidth: '1200px', position: 'relative', zIndex: 10,
+          display: 'flex', flexDirection: 'column', alignItems: 'center',
+          gap: '1.5rem', textAlign: 'center',
+        }}
+      >
+        <h2 style={{
+          maxWidth: 500, fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+          fontWeight: 400, lineHeight: 1.2, color: 'white', margin: 0,
+        }}>
+          Let's work together
+        </h2>
 
-          <p
-            className="text-body-large mb-10"
-            style={{ color: 'hsl(var(--foreground-muted))' }}
-          >
-            Whether you're looking for an experienced educator, a collaborator for your school or
-            programme, or exploring international partnership opportunities — I'd love to hear from
-            you.
+        <div style={{ maxWidth: 364, display: 'flex', flexDirection: 'column', gap: '2.3125rem' }}>
+          <p style={{ fontSize: 20, lineHeight: '1.65', color: 'white', margin: 0 }}>
+            Whether you're looking for an experienced educator, a collaborator for your school or programme, or exploring international partnership opportunities — I'd love to hear from you.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12">
+          {/* White pill button — fidora GetStart exact */}
+          <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
             {settings?.email && (
               <a
                 href={`mailto:${settings.email}`}
-                className="btn-primary"
+                style={{
+                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                  height: 48, width: 181,
+                  borderRadius: '9999px', background: 'white',
+                  fontSize: 16, color: '#3a3a3a',
+                  transition: 'opacity 0.2s',
+                }}
+                className="hover:opacity-88"
               >
-                <Mail size={15} />
-                Send an Email
+                Send Email
               </a>
             )}
-            <Link href="/contact" className="btn-secondary">
-              Contact Form <ArrowRight size={13} />
+            <Link
+              href="/contact"
+              style={{
+                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                height: 48, width: 181,
+                borderRadius: '9999px',
+                border: '1px solid rgba(255,255,255,0.7)',
+                background: 'rgba(109,109,109,0.35)',
+                backdropFilter: 'blur(2px)',
+                fontSize: 16, color: 'white',
+                transition: 'opacity 0.2s',
+              }}
+              className="hover:opacity-85"
+            >
+              Contact Form
             </Link>
-          </div>
-
-          <div
-            className="flex flex-col sm:flex-row items-center justify-center gap-8 pt-8"
-            style={{ borderTop: '1px solid hsl(var(--border))' }}
-          >
-            {settings?.linkedin && (
-              <a
-                href={settings.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm no-underline transition-opacity hover:opacity-70"
-                style={{ color: 'hsl(var(--foreground-muted))' }}
-              >
-                <Linkedin size={15} />
-                LinkedIn Profile
-              </a>
-            )}
-            {settings?.location && (
-              <div
-                className="flex items-center gap-2 text-sm"
-                style={{ color: 'hsl(var(--foreground-muted))' }}
-              >
-                <MapPin size={15} />
-                {settings.location}
-              </div>
-            )}
           </div>
         </div>
       </div>

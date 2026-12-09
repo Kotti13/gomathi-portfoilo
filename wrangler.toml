@@ -3,13 +3,16 @@ main = ".open-next/worker.js"
 compatibility_date = "2025-08-15"
 compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
 
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://gomathi-portfolio.sham08092003.workers.dev"
+
 [assets]
 directory = ".open-next/assets"
 binding = "ASSETS"
 
 [[d1_databases]]
 binding = "D1"
-database_id = "YOUR_D1_DATABASE_ID"
+database_id = "08a64e72-86a4-4227-ae50-1d9b994c5725"
 database_name = "gomathi-portfolio"
 remote = true
 

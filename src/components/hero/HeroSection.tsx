@@ -1,9 +1,8 @@
 'use client'
 
-import React, { useState } from 'react'
-import Image from 'next/image'
+import React, { useEffect } from 'react'
 import Link from 'next/link'
-import { Download, ArrowRight, ImageIcon } from 'lucide-react'
+import { Download } from 'lucide-react'
 import { getMediaUrl } from '@/lib/utils'
 
 interface HeroProps {
@@ -11,198 +10,215 @@ interface HeroProps {
   settings: any
 }
 
-// Static fallback — paste your photo at: public/images/hero/hero-profile.jpg
-const STATIC_HERO_IMAGE = '/images/hero/hero-profile.jpg'
+const STATIC_HERO = '/images/hero/hero-profile.jpg'
 
 export function HeroSection({ homePage, settings }: HeroProps) {
-  const [imgError, setImgError] = useState(false)
-
-  const name = homePage?.heroTitle || settings?.profileName || 'Gomathi Muthu'
+  const name     = homePage?.heroTitle || settings?.profileName || 'Gomathi Muthu'
   const subtitle = homePage?.heroSubtitle || settings?.profileRole || 'Early Years & SEND Specialist'
-  const description =
-    homePage?.heroDescription ||
-    'Dedicated to creating inclusive, nurturing learning environments where every child can thrive. Specialising in Early Years Education, SEND support, and child-centred curriculum design.'
-  const primaryCTA = homePage?.heroPrimaryCTA || 'Explore Portfolio'
-  const secondaryCTA = homePage?.heroSecondaryCTA || 'Download CV'
+  const desc     = homePage?.heroDescription ||
+    'Dedicated to creating inclusive, nurturing learning environments where every child can thrive. Specialising in Early Years Education and SEND support.'
+  const cmsImage = getMediaUrl(homePage?.heroImage || settings?.profileImage)
+  const heroImage = cmsImage || STATIC_HERO
 
-  const cmsImageUrl = getMediaUrl(homePage?.heroImage || settings?.profileImage)
-  const heroImageUrl = cmsImageUrl || STATIC_HERO_IMAGE
-  const showImage = !imgError
-
-  const nameParts = name.split(' ')
-  const firstName = nameParts[0] || ''
-  const lastName = nameParts.slice(1).join(' ') || ''
+  // Fidora hero GSAP — fade-in both title parts
+  useEffect(() => {
+    let ctx: any
+    ;(async () => {
+      const { gsap } = await import('gsap')
+      ctx = gsap.context(() => {
+        const tl = gsap.timeline({ delay: 0.2 })
+        tl.to('.hero-part-1', { opacity: 1, duration: 0.8, ease: 'power2.out' })
+          .to('.hero-part-2', { opacity: 1, duration: 0.8, ease: 'power2.out' }, '-=0.4')
+      })
+    })()
+    return () => ctx?.revert()
+  }, [])
 
   return (
     <section
-      aria-label="Hero"
-      style={{ backgroundColor: 'hsl(var(--background))' }}
+      style={{
+        position: 'relative',
+        minHeight: '100vh',
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        backgroundImage: `url(${heroImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center top',
+      }}
     >
-      {/* ── Top padding to clear the floating navbar ── */}
-      <div style={{ paddingTop: '76px' }} />
+      {/* Dark overlay */}
+      <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.42)', zIndex: 0 }} />
 
-      <div className="container-custom">
-        {/* ── Two-column grid ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center py-12 lg:py-16">
+      {/* ── TOP: Centred heading ── */}
+      <div
+        style={{
+          position: 'relative', zIndex: 1,
+          flex: 1,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          padding: '5rem 1.5rem 1.5rem',
+          textAlign: 'center',
+        }}
+      >
+        <h1
+          style={{
+            maxWidth: 711,
+            fontSize: 'clamp(2.5rem, 7vw, 5.5rem)',
+            fontWeight: 400,
+            lineHeight: 1.15,
+            color: 'white',
+            margin: 0,
+          }}
+        >
+          <span className="hero-part-1" style={{ opacity: 0, display: 'block' }}>
+            {name.split(' ')[0]},
+          </span>
+          <span className="hero-part-2" style={{ opacity: 0, display: 'block' }}>
+            {name.split(' ').slice(1).join(' ')}.
+          </span>
+        </h1>
+      </div>
 
-          {/* ── LEFT — text ── */}
-          <div className="flex flex-col">
-            {/* Description */}
-            <p
-              className="text-sm leading-relaxed mb-8 max-w-sm animate-fade-up"
-              style={{ color: 'hsl(var(--foreground-muted))' }}
+      {/* ── BOTTOM ROW: card LEFT, text+buttons RIGHT ── exact fidora ── */}
+      <div
+        style={{
+          position: 'relative', zIndex: 1,
+          width: '100%', maxWidth: 1200,
+          margin: '0 auto',
+          padding: '0 1.5rem 2.5rem',
+        }}
+      >
+        {/* Fidora: flex row on md+, column on mobile — items-end both sides */}
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'stretch',
+            justifyContent: 'space-between',
+            gap: '2rem',
+          }}
+          className="md:flex-row md:items-end md:gap-20"
+        >
+
+          {/* ── LEFT: glass credentials card ── order-1 on mobile (shows second), order-1 on desktop (shows left) */}
+          <div
+            style={{ flexShrink: 0, alignSelf: 'flex-end' }}
+            className="w-full md:w-[383px] order-2 md:order-1"
+          >
+            <div
+              style={{
+                borderRadius: 16,
+                padding: '1.25rem',
+                background: 'rgba(255,255,255,0.12)',
+                backdropFilter: 'blur(12px)',
+                WebkitBackdropFilter: 'blur(12px)',
+                border: '1px solid rgba(255,255,255,0.2)',
+              }}
             >
-              {description}
-            </p>
-
-            {/* Display name */}
-            <h1 className="text-display animate-fade-up stagger-1 mb-6 leading-none">
-              <span style={{ color: 'hsl(var(--foreground-muted))' }}>{firstName}</span>
-              <span style={{ color: 'hsl(var(--foreground))' }}>,</span>
-              <br />
-              <span style={{ color: 'hsl(var(--foreground))' }}>{lastName}.</span>
-            </h1>
-
-            {/* Role */}
-            <p
-              className="text-sm font-medium mb-5 animate-fade-up stagger-2"
-              style={{ color: 'hsl(var(--foreground-muted))' }}
-            >
-              {subtitle}
-            </p>
-
-            {/* Tags */}
-            <div className="flex flex-wrap gap-2 mb-7 animate-fade-up stagger-3">
-              {['Early Years Education', 'SEND Support', 'Inclusive Learning', 'Child Development'].map(
-                (tag) => (
-                  <span key={tag} className="badge-primary">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+                <div
+                  style={{
+                    width: 44, height: 44, borderRadius: '50%',
+                    background: 'rgba(255,255,255,0.25)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    color: 'white', fontSize: 15, flexShrink: 0,
+                  }}
+                >
+                  GM
+                </div>
+                <div>
+                  <p style={{ color: 'white', fontSize: 15, margin: 0, lineHeight: 1.4 }}>{name}</p>
+                  <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: 13, margin: 0, lineHeight: 1.4 }}>{subtitle}</p>
+                </div>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {['Early Years', 'SEND', 'EYFS', 'Inclusive Learning'].map((tag) => (
+                  <span
+                    key={tag}
+                    style={{
+                      padding: '3px 10px', borderRadius: 9999,
+                      background: 'rgba(255,255,255,0.15)',
+                      border: '1px solid rgba(255,255,255,0.3)',
+                      color: 'white', fontSize: 12,
+                    }}
+                  >
                     {tag}
                   </span>
-                ),
-              )}
-            </div>
-
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-3 animate-fade-up stagger-4">
-              <Link href="/activities" className="btn-primary">
-                {primaryCTA}
-                <ArrowRight size={14} />
-              </Link>
-              {settings?.cvFile ? (
-                <a href={settings.cvFile?.url || '/downloads'} download className="btn-secondary">
-                  <Download size={14} />
-                  {secondaryCTA}
-                </a>
-              ) : (
-                <Link href="/downloads" className="btn-secondary">
-                  <Download size={14} />
-                  {secondaryCTA}
-                </Link>
-              )}
-            </div>
-
-            {/* Stats row */}
-            <div
-              className="flex items-center gap-8 mt-10 pt-8 animate-fade-up stagger-5"
-              style={{ borderTop: '1px solid hsl(var(--border))' }}
-            >
-              <div>
-                <div
-                  className="text-2xl font-extrabold leading-none tracking-tight"
-                  style={{ color: 'hsl(var(--foreground))' }}
-                >
-                  10+
-                </div>
-                <div
-                  className="text-[0.65rem] uppercase tracking-widest mt-1.5"
-                  style={{ color: 'hsl(var(--foreground-subtle))' }}
-                >
-                  Years Experience
-                </div>
-              </div>
-              <div className="w-px h-8" style={{ backgroundColor: 'hsl(var(--border))' }} />
-              <div>
-                <div
-                  className="text-2xl font-extrabold leading-none tracking-tight"
-                  style={{ color: 'hsl(var(--foreground))' }}
-                >
-                  500+
-                </div>
-                <div
-                  className="text-[0.65rem] uppercase tracking-widest mt-1.5"
-                  style={{ color: 'hsl(var(--foreground-subtle))' }}
-                >
-                  Children Supported
-                </div>
-              </div>
-              <div className="w-px h-8" style={{ backgroundColor: 'hsl(var(--border))' }} />
-              <div>
-                <div
-                  className="text-2xl font-extrabold leading-none tracking-tight"
-                  style={{ color: 'hsl(var(--accent))' }}
-                >
-                  SEND
-                </div>
-                <div
-                  className="text-[0.65rem] uppercase tracking-widest mt-1.5"
-                  style={{ color: 'hsl(var(--foreground-subtle))' }}
-                >
-                  Specialist
-                </div>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* ── RIGHT — profile image card ── */}
-          <div className="flex justify-center lg:justify-end animate-fade-up stagger-2">
-            <div
+          {/* ── RIGHT: description + buttons ── order-1 on desktop (shows right) */}
+          <div
+            style={{ flexShrink: 0, alignSelf: 'flex-end', display: 'flex', flexDirection: 'column', gap: '2.75rem' }}
+            className="w-full md:w-[431px] order-1 md:order-2"
+          >
+            <p
               style={{
-                width: '100%',
-                maxWidth: '420px',
-                aspectRatio: '4 / 5',
-                borderRadius: '20px',
-                overflow: 'hidden',
-                border: '1px solid hsl(var(--border))',
-                boxShadow: '0 16px 48px rgba(0,0,0,0.09), 0 4px 12px rgba(0,0,0,0.05)',
-                backgroundColor: 'hsl(var(--background-muted))',
-                position: 'relative',
+                fontSize: 'clamp(16px, 1.8vw, 20px)',
+                lineHeight: '30px',
+                color: 'white', margin: 0,
               }}
             >
-              {showImage ? (
-                <Image
-                  src={heroImageUrl}
-                  alt={`${name} — ${subtitle}`}
-                  fill
-                  className="object-cover object-top"
-                  priority
-                  sizes="(max-width: 1024px) 90vw, 42vw"
-                  onError={() => setImgError(true)}
-                />
-              ) : (
-                /* Placeholder */
-                <div
-                  className="absolute inset-0 flex flex-col items-center justify-center gap-3"
-                  aria-hidden="true"
+              {desc}
+            </p>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+              {/* Primary — white solid pill */}
+              <Link
+                href="/activities"
+                style={{
+                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                  height: 48, padding: '0 1.5rem', minWidth: 180,
+                  borderRadius: 9999,
+                  border: '1px solid white', background: 'white',
+                  color: '#1d1d1d', fontSize: 16,
+                  transition: 'opacity 0.2s',
+                }}
+                className="hover:opacity-88"
+              >
+                Explore Portfolio
+              </Link>
+
+              {/* Secondary — glass outline pill */}
+              {settings?.cvFile ? (
+                <a
+                  href={settings.cvFile?.url || '/downloads'}
+                  download
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+                    height: 48, padding: '0 1.5rem', minWidth: 180,
+                    borderRadius: 9999,
+                    border: '1px solid rgba(255,255,255,0.7)',
+                    background: 'rgba(109,109,109,0.35)',
+                    backdropFilter: 'blur(2px)',
+                    color: 'white', fontSize: 16,
+                    transition: 'opacity 0.2s',
+                  }}
+                  className="hover:opacity-85"
                 >
-                  <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: 'hsl(var(--border))' }}
-                  >
-                    <ImageIcon size={20} strokeWidth={1.5} style={{ color: 'hsl(var(--foreground-subtle))' }} />
-                  </div>
-                  <p
-                    className="text-xs text-center px-8 leading-relaxed"
-                    style={{ color: 'hsl(var(--foreground-subtle))' }}
-                  >
-                    Add photo in CMS or place at<br />
-                    <span
-                      className="font-medium"
-                      style={{ color: 'hsl(var(--foreground-muted))' }}
-                    >
-                      public/images/hero/hero-profile.jpg
-                    </span>
-                  </p>
-                </div>
+                  <Download size={16} strokeWidth={1.5} />
+                  Download CV
+                </a>
+              ) : (
+                <Link
+                  href="/downloads"
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+                    height: 48, padding: '0 1.5rem', minWidth: 180,
+                    borderRadius: 9999,
+                    border: '1px solid rgba(255,255,255,0.7)',
+                    background: 'rgba(109,109,109,0.35)',
+                    backdropFilter: 'blur(2px)',
+                    color: 'white', fontSize: 16,
+                    transition: 'opacity 0.2s',
+                  }}
+                  className="hover:opacity-85"
+                >
+                  <Download size={16} strokeWidth={1.5} />
+                  Download CV
+                </Link>
               )}
             </div>
           </div>

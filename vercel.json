@@ -1,0 +1,16 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "bun run build",
+  "installCommand": "bun install",
+  "env": {
+    "NODE_OPTIONS": "--no-deprecation"
+  },
+  "functions": {
+    "src/app/api/**": {
+      "maxDuration": 30
+    },
+    "src/app/(payload)/**": {
+      "maxDuration": 30
+    }
+  }
+}

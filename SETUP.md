@@ -131,3 +131,35 @@ bun run preview      # Preview production build locally via Wrangler
 - Full deployment walkthrough → [`DEPLOYMENT.md`](./DEPLOYMENT.md)
 - CMS usage guide (non-technical) → [`ADMIN_GUIDE.md`](./ADMIN_GUIDE.md)
 - Architecture, versions, free-tier limits → [`README.md`](./README.md)
+
+
+
+account creation flows 
+
+
+Create MongoDB Atlas (free forever)
+Step 1 — Sign up: Go to → mongodb.com/atlas/register
+
+Sign up with Google (fastest).
+
+Step 2 — Create a free cluster:
+
+Choose "M0" (Free tier) — it's pre-selected
+Provider: AWS, Region: closest to you
+Cluster name: gomathi-portfolio
+Click "Create"
+Step 3 — Create database user:
+
+Username: gomathi
+Password: something simple like Gomathi2025 (no special chars — avoids encoding issues)
+Click "Create User"
+Step 4 — Allow all IPs:
+
+Click "Add IP Address"
+Click "Allow Access from Anywhere" (0.0.0.0/0)
+Click "Confirm"
+Step 5 — Get connection string:
+
+Click "Connect" on your cluster
+Choose "Drivers"
+Copy the URI — looks like:

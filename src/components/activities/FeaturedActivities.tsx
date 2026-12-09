@@ -1,46 +1,28 @@
 import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, Clock } from 'lucide-react'
+import { Clock } from 'lucide-react'
 import { getMediaUrl, AGE_GROUP_LABELS, LEARNING_AREA_LABELS } from '@/lib/utils'
 
-interface FeaturedActivitiesProps {
-  activities: any[]
-}
+interface FeaturedActivitiesProps { activities: any[] }
 
 export function FeaturedActivities({ activities }: FeaturedActivitiesProps) {
   if (!activities?.length) return null
-
   return (
-    <section
-      aria-labelledby="activities-heading"
-      style={{ backgroundColor: 'hsl(var(--background))' }}
-    >
-      <div className="container-custom py-20 lg:py-28">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+    <section style={{ background: '#f6f6f6', padding: '6rem 0', minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
+      <div className="container mx-auto px-6" style={{ maxWidth: '1200px', width: '100%' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '3.5rem', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
-            <span className="section-chip mb-5 block w-fit">Portfolio</span>
-            <h2
-              id="activities-heading"
-              className="text-section-heading"
-              style={{ color: 'hsl(var(--foreground))' }}
-            >
-              Selected Activities
-            </h2>
+            <div className="badge-dark mb-6">Portfolio</div>
+            <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, color: '#1d1d1d', margin: 0 }}>Selected Activities</h2>
           </div>
-          <Link
-            href="/activities"
-            className="inline-flex items-center gap-2 text-sm font-semibold no-underline shrink-0 transition-opacity hover:opacity-70"
-            style={{ color: 'hsl(var(--foreground))' }}
-          >
-            All activities <ArrowRight size={14} />
+          <Link href="/activities" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, height: 48, padding: '0 1.5rem', borderRadius: '9999px', border: '1px solid #9c9c9c', color: '#1d1d1d', fontSize: 18, flexShrink: 0 }} className="hover:opacity-70 transition-opacity">
+            All activities
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </Link>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {activities.map((activity) => (
-            <ActivityCard key={activity.id} activity={activity} />
-          ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {activities.map((a) => <ActivityCard key={a.id} activity={a} />)}
         </div>
       </div>
     </section>
@@ -48,80 +30,26 @@ export function FeaturedActivities({ activities }: FeaturedActivitiesProps) {
 }
 
 export function ActivityCard({ activity }: { activity: any }) {
-  const imageUrl = getMediaUrl(activity.coverImage)
-
+  const img = getMediaUrl(activity.coverImage)
   return (
-    <Link
-      href={`/activities/${activity.slug}`}
-      className="card-base overflow-hidden block group no-underline"
-      aria-label={`View activity: ${activity.title}`}
-    >
-      {/* Image */}
-      <div
-        className="relative h-44 overflow-hidden"
-        style={{ backgroundColor: 'hsl(var(--background-muted))' }}
-      >
-        {imageUrl ? (
-          <Image
-            src={imageUrl}
-            alt={activity.coverImage?.alt || activity.title}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            loading="lazy"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <span className="text-4xl" aria-hidden="true">🌿</span>
-          </div>
-        )}
-        {activity.learningArea && (
-          <div className="absolute top-3 left-3">
-            <span className="badge-primary">
-              {LEARNING_AREA_LABELS[activity.learningArea] || activity.learningArea}
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* Content */}
-      <div className="p-5">
-        <div className="flex items-center gap-3 mb-2">
-          {activity.ageGroup && (
-            <span className="text-metadata">
-              {AGE_GROUP_LABELS[activity.ageGroup] || activity.ageGroup}
-            </span>
-          )}
-          {activity.duration && (
-            <span className="flex items-center gap-1 text-xs" style={{ color: 'hsl(var(--foreground-subtle))' }}>
-              <Clock size={11} strokeWidth={1.5} />
-              {activity.duration}
-            </span>
+    <Link href={`/activities/${activity.slug}`} className="group block no-underline hover:opacity-90 transition-opacity">
+      <div style={{ background: 'white', overflow: 'hidden' }}>
+        <div style={{ position: 'relative', height: 220, background: '#f0f0f0', overflow: 'hidden' }}>
+          {img ? (
+            <Image src={img} alt={activity.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(max-width: 640px) 100vw, 33vw" loading="lazy" />
+          ) : (
+            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 48 }}>🌿</div>
           )}
         </div>
-
-        <h3
-          className="text-base font-semibold mb-2 line-clamp-2"
-          style={{ color: 'hsl(var(--foreground))' }}
-        >
-          {activity.title}
-        </h3>
-
-        {activity.summary && (
-          <p
-            className="text-sm leading-relaxed line-clamp-3 mb-4"
-            style={{ color: 'hsl(var(--foreground-muted))' }}
-          >
-            {activity.summary}
-          </p>
-        )}
-
-        <div
-          className="flex items-center gap-1 text-sm font-medium"
-          style={{ color: 'hsl(var(--foreground))' }}
-        >
-          View activity
-          <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+        <div style={{ padding: '1.25rem' }}>
+          {(activity.ageGroup || activity.duration) && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: '0.75rem' }}>
+              {activity.ageGroup && <span style={{ fontSize: 12, textTransform: 'uppercase' as const, letterSpacing: '0.08em', color: '#9c9c9c' }}>{AGE_GROUP_LABELS[activity.ageGroup] || activity.ageGroup}</span>}
+              {activity.duration && <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: '#9c9c9c' }}><Clock size={11} strokeWidth={1.5} />{activity.duration}</span>}
+            </div>
+          )}
+          <h3 style={{ fontSize: 22, fontWeight: 400, color: '#1d1d1d', marginBottom: '0.5rem', lineHeight: 1.3 }}>{activity.title}</h3>
+          {activity.summary && <p style={{ fontSize: 16, color: '#6c6c6c', margin: 0, lineHeight: 1.6, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{activity.summary}</p>}
         </div>
       </div>
     </Link>

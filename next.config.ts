@@ -4,35 +4,17 @@ import { withPayload } from '@payloadcms/next/withPayload'
 const nextConfig = {
   images: {
     localPatterns: [
-      {
-        pathname: '/api/media/file/**',
-      },
-      {
-        pathname: '/images/**',
-      },
+      { pathname: '/images/**' },
     ],
     remotePatterns: [
+      // Cloudinary — profile photos, lesson plan images, media uploads
       {
         protocol: 'https' as const,
-        hostname: '*.r2.cloudflarestorage.com',
-      },
-      {
-        protocol: 'https' as const,
-        hostname: '*.r2.dev',
+        hostname: 'res.cloudinary.com',
       },
     ],
   },
-  // Packages with Cloudflare Workers (workerd) specific code
-  serverExternalPackages: ['jose', 'pg-cloudflare'],
-
-  webpack: (webpackConfig: any) => {
-    webpackConfig.resolve.extensionAlias = {
-      '.cjs': ['.cts', '.cjs'],
-      '.js': ['.ts', '.tsx', '.js', '.jsx'],
-      '.mjs': ['.mts', '.mjs'],
-    }
-    return webpackConfig
-  },
+  serverExternalPackages: ['sharp', 'cloudinary'],
 }
 
 export default withPayload(nextConfig, { devBundleServerPackages: false })

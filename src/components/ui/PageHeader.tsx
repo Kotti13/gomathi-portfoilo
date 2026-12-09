@@ -8,70 +8,49 @@ interface PageHeaderProps {
   dark?: boolean
 }
 
+// Fidora hero pattern — full-screen, dark overlay, centered/left content
 export function PageHeader({ eyebrow, title, description, children, dark = false }: PageHeaderProps) {
   if (dark) {
     return (
-      <div
-        className="pt-28 pb-16"
-        style={{ backgroundColor: 'hsl(var(--background-dark))' }}
-      >
-        <div className="container-custom">
-          <div className="max-w-2xl">
-            {eyebrow && (
-              <span className="section-chip-dark mb-6 block w-fit">{eyebrow}</span>
-            )}
-            <h1
-              className="text-display mb-5"
-              style={{ color: 'hsl(var(--foreground-dark))' }}
-            >
-              {title}
-            </h1>
-            {description && (
-              <p
-                className="text-body-large max-w-xl"
-                style={{ color: 'hsl(var(--foreground-dark-muted))' }}
-              >
-                {description}
-              </p>
-            )}
-            {children}
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  return (
-    <div
-      className="pt-28 pb-16"
-      style={{ backgroundColor: 'hsl(var(--background))' }}
-    >
-      <div className="container-custom">
-        <div className="max-w-2xl">
-          {eyebrow && (
-            <span className="section-chip mb-6 block w-fit">{eyebrow}</span>
-          )}
-          <h1
-            className="text-display mb-5"
-            style={{ color: 'hsl(var(--foreground))' }}
-          >
+      <section style={{
+        position: 'relative', minHeight: '60vh',
+        background: '#1d1d1d', display: 'flex', alignItems: 'flex-end',
+        padding: '8rem 0 4rem',
+      }}>
+        <div className="container mx-auto px-6" style={{ maxWidth: '1200px' }}>
+          {eyebrow && <div className="badge-white mb-8">{eyebrow}</div>}
+          <h1 style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', fontWeight: 400, color: 'white', lineHeight: 1.1, margin: 0, maxWidth: 800 }}>
             {title}
           </h1>
           {description && (
-            <p
-              className="text-body-large max-w-xl"
-              style={{ color: 'hsl(var(--foreground-muted))' }}
-            >
+            <p style={{ fontSize: 20, color: 'rgba(255,255,255,0.65)', marginTop: '1.5rem', maxWidth: 600 }}>
               {description}
             </p>
           )}
           {children}
         </div>
+      </section>
+    )
+  }
+
+  return (
+    <section style={{
+      position: 'relative', minHeight: '45vh',
+      background: '#f6f6f6', display: 'flex', alignItems: 'flex-end',
+      padding: '8rem 0 4rem',
+    }}>
+      <div className="container mx-auto px-6" style={{ maxWidth: '1200px' }}>
+        {eyebrow && <div className="badge-dark mb-8">{eyebrow}</div>}
+        <h1 style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', fontWeight: 400, color: '#1d1d1d', lineHeight: 1.1, margin: 0, maxWidth: 800 }}>
+          {title}
+        </h1>
+        {description && (
+          <p style={{ fontSize: 20, color: '#6c6c6c', marginTop: '1.5rem', maxWidth: 600 }}>
+            {description}
+          </p>
+        )}
+        {children}
       </div>
-      <div
-        className="container-custom mt-14"
-        style={{ borderBottom: '1px solid hsl(var(--border))' }}
-      />
-    </div>
+    </section>
   )
 }

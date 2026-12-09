@@ -1,72 +1,29 @@
 import React from 'react'
 import Link from 'next/link'
-import { GraduationCap, ArrowRight } from 'lucide-react'
 
-interface QualificationsPreviewProps {
-  qualifications: any[]
-}
+interface QualificationsPreviewProps { qualifications: any[] }
 
 export function QualificationsPreview({ qualifications }: QualificationsPreviewProps) {
   if (!qualifications?.length) return null
-
   return (
-    <section
-      aria-labelledby="quals-preview-heading"
-      style={{ backgroundColor: 'hsl(var(--background-dark))' }}
-    >
-      <div className="container-custom py-20 lg:py-28">
-        {/* Header row */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+    <section style={{ background: 'white', padding: '6rem 0' }}>
+      <div className="container mx-auto px-6" style={{ maxWidth: '1200px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '3.5rem', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
-            <span className="section-chip-dark mb-5 block w-fit">Education</span>
-            <h2
-              id="quals-preview-heading"
-              className="text-section-heading"
-              style={{ color: 'hsl(var(--foreground-dark))' }}
-            >
-              Qualifications
-            </h2>
+            <div className="badge-dark mb-6">Education</div>
+            <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, color: '#1d1d1d', margin: 0 }}>Qualifications</h2>
           </div>
-          <Link
-            href="/qualifications"
-            className="inline-flex items-center gap-2 text-sm font-semibold no-underline shrink-0 transition-opacity hover:opacity-70"
-            style={{ color: 'hsl(var(--foreground-dark))' }}
-          >
-            View all <ArrowRight size={14} />
+          <Link href="/qualifications" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, height: 48, padding: '0 1.5rem', borderRadius: '9999px', border: '1px solid #9c9c9c', color: '#1d1d1d', fontSize: 18, flexShrink: 0 }} className="hover:opacity-70 transition-opacity">
+            View all
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </Link>
         </div>
-
-        {/* Cards grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {qualifications.map((q, i) => (
-            <div
-              key={q.id || i}
-              className="rounded-xl p-5 border"
-              style={{
-                backgroundColor: 'hsl(0 0% 14%)',
-                borderColor: 'hsl(var(--border-dark))',
-              }}
-            >
-              <div className="icon-box mb-4" style={{ color: 'hsl(0 0% 50%)' }}>
-                <GraduationCap size={20} strokeWidth={1.5} />
-              </div>
-              <h3
-                className="text-sm font-semibold mb-1.5 line-clamp-2"
-                style={{ color: 'hsl(var(--foreground-dark))' }}
-              >
-                {q.qualification}
-              </h3>
-              <p
-                className="text-xs mb-1"
-                style={{ color: 'hsl(var(--foreground-dark-muted))' }}
-              >
-                {q.institution}
-              </p>
-              {q.completionYear && (
-                <p className="text-xs" style={{ color: 'hsl(0 0% 40%)' }}>
-                  {q.completionYear}
-                </p>
-              )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {qualifications.slice(0, 4).map((q, i) => (
+            <div key={q.id || i} style={{ background: '#f6f6f6', padding: '1.5rem' }}>
+              <h3 style={{ fontSize: 20, fontWeight: 400, color: '#1d1d1d', marginBottom: '0.5rem', lineHeight: 1.3 }}>{q.qualification}</h3>
+              <p style={{ fontSize: 16, color: '#6c6c6c', margin: 0 }}>{q.institution}</p>
+              {q.completionYear && <p style={{ fontSize: 14, color: '#9c9c9c', marginTop: '0.5rem', marginBottom: 0 }}>{q.completionYear}</p>}
             </div>
           ))}
         </div>

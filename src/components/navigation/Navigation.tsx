@@ -3,232 +3,271 @@
 import React, { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X, ArrowRight, Download, Linkedin } from 'lucide-react'
-import { cn } from '@/lib/utils'
 
 interface NavProps {
   settings: any
+  initialTheme?: 'transparent' | 'light' | 'dark'
 }
 
-// All nav links — flat, no dropdown
 const navLinks = [
-  { href: '/about',         label: 'About' },
-  { href: '/experience',    label: 'Experience' },
-  { href: '/activities',    label: 'Activities' },
-  { href: '/lesson-plans',  label: 'Lesson Plans' },
-  { href: '/videos',        label: 'Videos' },
-  { href: '/case-studies',  label: 'Case Studies' },
-  { href: '/qualifications',label: 'Qualifications' },
-  { href: '/cpd',           label: 'CPD' },
-  { href: '/downloads',     label: 'Downloads' },
+  { label: 'ABOUT',          href: '/about' },
+  { label: 'EXPERIENCE',     href: '/experience' },
+  { label: 'ACTIVITIES',     href: '/activities' },
+  { label: 'LESSON PLANS',   href: '/lesson-plans' },
+  { label: 'QUALIFICATIONS', href: '/qualifications' },
 ]
 
-export function Navigation({ settings }: NavProps) {
-  const [isOpen, setIsOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+export function Navigation({ settings, initialTheme = 'transparent' }: NavProps) {
+  const [siderOpen, setSiderOpen] = useState(false)
   const pathname = usePathname()
-  const mobileRef = useRef<HTMLDivElement>(null)
-
-  const linkedinUrl = settings?.linkedin || null
+  const headerRef = useRef<HTMLElement>(null)
   const name = settings?.profileName || 'Gomathi Muthu'
+  const linkedin = settings?.linkedin || null
 
+  // Close sidebar on route change
+  useEffect(() => { setSiderOpen(false) }, [pathname])
+
+  // Fidora scroll behavior — exact replica
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 16)
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
+    const header = headerRef.current
+    if (!header) return
+
+    let lastScrollY = window.scrollY
+    let isHidden = false
+
+    const onScroll = () => {
+      const y = window.scrollY
+      const dir = y > lastScrollY ? 'down' : 'up'
+
+      // Theme: transparent → light after 80% of viewport height
+      if (y < window.innerHeight * 0.8) {
+        header.setAttribute('data-theme', initialTheme)
+      } else {
+        header.setAttribute('data-theme', 'light')
+      }
+
+      // Hide on scroll down, show on scroll up
+      if (y <= 10) {
+        header.setAttribute('data-header-hidden', 'false')
+        isHidden = false
+      } else if (dir === 'down' && y > 10 && !isHidden) {
+        header.setAttribute('data-header-hidden', 'true')
+        isHidden = true
+      } else if (dir === 'up' && isHidden) {
+        header.setAttribute('data-header-hidden', 'false')
+        isHidden = false
+      }
+
+      lastScrollY = y
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [initialTheme])
+
+  // Lock body scroll when sidebar open
+  useEffect(() => {
+    document.documentElement.style.overflow = siderOpen ? 'hidden' : ''
+    return () => { document.documentElement.style.overflow = '' }
+  }, [siderOpen])
+
+  // ESC to close
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setSiderOpen(false) }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
   }, [])
 
-  useEffect(() => {
-    setIsOpen(false)
-  }, [pathname])
-
-  useEffect(() => {
-    if (!isOpen) return
-    const focusable = mobileRef.current?.querySelectorAll<HTMLElement>(
-      'a, button, [tabindex="0"]',
-    )
-    focusable?.[0]?.focus()
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsOpen(false)
-    }
-    document.addEventListener('keydown', handleKey)
-    return () => document.removeEventListener('keydown', handleKey)
-  }, [isOpen])
-
   return (
-    <header
-      role="banner"
-      className="fixed top-0 left-0 right-0 z-50 flex justify-center pointer-events-none px-4 pt-4"
-    >
-      {/* ── Floating glass pill ── */}
-      <div
-        className={cn(
-          'pointer-events-auto w-full transition-all duration-300 rounded-2xl',
-          scrolled
-            ? 'border border-white/70 shadow-[0_4px_24px_rgba(0,0,0,0.10),0_1px_4px_rgba(0,0,0,0.06)]'
-            : 'border border-white/30',
-        )}
-        style={{
-          maxWidth: '1100px',
-          backgroundColor: scrolled ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.60)',
-          backdropFilter: 'blur(20px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-        }}
+    <>
+      {/* ── Header ── */}
+      <header
+        id="main_header"
+        ref={headerRef}
+        data-theme={initialTheme}
+        data-header-hidden="false"
+        role="banner"
       >
-        <nav
-          aria-label="Main navigation"
-          className="flex items-center justify-between h-14 px-5 lg:px-7"
+        <div
+          className="container mx-auto flex items-center justify-between px-4 py-4 lg:py-0 lg:pt-3 lg:pb-3"
+          style={{ maxWidth: '1200px', minHeight: 64 }}
         >
           {/* Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-0 no-underline shrink-0"
-            aria-label={`${name} — home`}
-          >
-            <span
-              className="text-base font-bold tracking-tight"
-              style={{ color: 'hsl(var(--foreground))' }}
-            >
-              {name.split(' ')[0]}
+          <Link href="/" className="flex items-center gap-2" aria-label={`${name} — home`}>
+            <span style={{
+              fontSize: '20px',
+              fontWeight: 400,
+              letterSpacing: '-0.5px',
+              color: 'inherit',
+            }}>
+              {name}
             </span>
-            <span
-              className="w-1.5 h-1.5 rounded-full ml-0.5 mb-3 inline-block"
-              style={{ backgroundColor: 'hsl(var(--accent))' }}
-              aria-hidden="true"
-            />
           </Link>
 
-          {/* ── Desktop links — flat, no dropdown ── */}
-          <div className="hidden lg:flex items-center gap-4 xl:gap-5">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  'text-[0.8rem] font-medium no-underline transition-colors duration-150 whitespace-nowrap',
-                  pathname === link.href || pathname.startsWith(link.href + '/')
-                    ? 'text-[hsl(var(--foreground))]'
-                    : 'text-[hsl(var(--foreground-muted))] hover:text-[hsl(var(--foreground))]',
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
+          {/* Desktop nav — fidora style */}
+          <nav className="hidden lg:flex" aria-label="Main navigation">
+            <ul className="flex items-center gap-[29px]" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+              {navLinks.map((item) => {
+                const active = pathname === item.href || pathname.startsWith(item.href + '/')
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="nav-link"
+                      data-href={item.href}
+                      data-active={active ? 'true' : 'false'}
+                    >
+                      <span className="nav-link-span">{item.label}</span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
 
-            {/* Divider */}
-            <div className="w-px h-4 shrink-0" style={{ backgroundColor: 'hsl(var(--border-strong))' }} />
-
-            {/* LinkedIn icon — only shown if set in CMS */}
-            {linkedinUrl && (
-              <a
-                href={linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-                className="transition-opacity hover:opacity-70"
-                style={{ color: 'hsl(var(--foreground-muted))' }}
-              >
-                <Linkedin size={16} strokeWidth={1.5} />
-              </a>
-            )}
-
-            {/* Contact CTA */}
+          {/* CTA + Hamburger */}
+          <div className="flex items-center gap-4">
             <Link
               href="/contact"
-              className="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold no-underline transition-opacity hover:opacity-80 shrink-0"
               style={{
-                backgroundColor: 'hsl(var(--foreground))',
-                color: 'white',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: '44px',
+                padding: '0 1.5rem',
+                borderRadius: '9999px',
+                border: '1px solid currentColor',
+                fontSize: '14px',
+                fontWeight: 400,
+                background: 'transparent',
+                transition: 'opacity 0.2s',
+                whiteSpace: 'nowrap',
+              }}
+              className="header-cta hidden lg:inline-flex hover:opacity-70"
+            >
+              Get in Touch
+            </Link>
+
+            {/* Hamburger — mobile only */}
+            <button
+              onClick={() => setSiderOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={siderOpen}
+              className="lg:hidden"
+              style={{
+                background: 'none', border: 'none',
+                cursor: 'pointer',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                width: 24, height: 24, padding: 0,
               }}
             >
-              Contact us
-              <span className="w-4 h-4 rounded-full bg-white/15 flex items-center justify-center">
-                <ArrowRight size={9} />
-              </span>
-            </Link>
+              <svg width="24" height="24" viewBox="0 0 28 27" fill="none" className="hamburger-icon">
+                <rect x="0" y="4" width="28" height="2.5" rx="1.25" fill="currentColor"/>
+                <rect x="0" y="12.25" width="28" height="2.5" rx="1.25" fill="currentColor"/>
+                <rect x="0" y="20.5" width="28" height="2.5" rx="1.25" fill="currentColor"/>
+              </svg>
+            </button>
           </div>
+        </div>
+      </header>
 
-          {/* Mobile hamburger */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
-            className="lg:hidden p-1.5 rounded-lg transition-colors"
-            style={{ color: 'hsl(var(--foreground-muted))' }}
-          >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </nav>
-
-        {/* ── Mobile menu ── */}
-        {isOpen && (
-          <div
-            id="mobile-menu"
-            ref={mobileRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation menu"
-            className="lg:hidden pb-4 px-4"
-            style={{ borderTop: '1px solid rgba(0,0,0,0.07)' }}
-          >
-            <div className="pt-3 flex flex-col gap-0.5">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    'block px-3 py-2.5 rounded-lg text-sm font-medium no-underline transition-colors',
-                    pathname === link.href || pathname.startsWith(link.href + '/')
-                      ? 'text-[hsl(var(--foreground))] bg-black/5'
-                      : 'text-[hsl(var(--foreground-muted))] hover:text-[hsl(var(--foreground))] hover:bg-black/4',
-                  )}
-                >
-                  {link.label}
-                </Link>
-              ))}
-
-              <div className="my-2" style={{ borderTop: '1px solid rgba(0,0,0,0.07)' }} />
-
-              {/* LinkedIn in mobile */}
-              {linkedinUrl && (
-                <a
-                  href={linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium no-underline transition-colors"
-                  style={{ color: 'hsl(var(--foreground-muted))' }}
-                >
-                  <Linkedin size={15} strokeWidth={1.5} />
-                  LinkedIn Profile
-                </a>
-              )}
-
+      {/* ── Mobile Sidebar — exact fidora ── */}
+      <div
+        id="mobile_sidebar"
+        className={siderOpen ? 'open' : ''}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+      >
+        <div className="container mx-auto px-4 py-5" style={{ maxWidth: '1200px' }}>
+          {/* Top row: logo + close */}
+          <div className="flex w-full items-center justify-between">
+            <Link href="/" className="flex items-center gap-2" onClick={() => setSiderOpen(false)}>
+              <span style={{ fontSize: '18px', color: '#1d1d1d' }}>{name}</span>
+            </Link>
+            <div className="flex items-center gap-3">
               <Link
                 href="/contact"
-                className="mt-2 flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold text-white no-underline"
-                style={{ backgroundColor: 'hsl(var(--foreground))' }}
+                onClick={() => setSiderOpen(false)}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                  height: '36px', padding: '0 1rem',
+                  borderRadius: '9999px', border: '1px solid #1d1d1d',
+                  fontSize: '14px', color: '#1d1d1d', background: 'white',
+                }}
               >
-                Contact us <ArrowRight size={13} />
+                Get in Touch
               </Link>
-
-              {settings?.cvFile && (
-                <a
-                  href={settings.cvFile?.url || '/downloads'}
-                  download
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold no-underline"
-                  style={{
-                    border: '1px solid rgba(0,0,0,0.12)',
-                    color: 'hsl(var(--foreground))',
-                  }}
-                >
-                  <Download size={13} /> Download CV
-                </a>
-              )}
+              <button
+                onClick={() => setSiderOpen(false)}
+                aria-label="Close menu"
+                style={{
+                  width: 32, height: 32, background: 'none', border: 'none',
+                  cursor: 'pointer', color: '#1d1d1d',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                }}
+              >
+                {/* Cross icon */}
+                <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
+                  <path d="M12 12L36 36M36 12L12 36" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
+                </svg>
+              </button>
             </div>
           </div>
-        )}
+
+          {/* Nav links — fidora style with bottom border */}
+          <nav className="mt-10">
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 0 }}>
+              {[...navLinks, { label: 'CONTACT', href: '/contact' }].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setSiderOpen(false)}
+                    style={{
+                      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                      padding: '1rem 0.25rem',
+                      borderBottom: '1px solid rgba(0,0,0,0.1)',
+                      fontSize: '18px', color: '#1d1d1d',
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+              {linkedin && (
+                <li>
+                  <a
+                    href={linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'flex', alignItems: 'center',
+                      padding: '1rem 0.25rem',
+                      borderBottom: '1px solid rgba(0,0,0,0.1)',
+                      fontSize: '18px', color: '#1d1d1d',
+                    }}
+                  >
+                    LINKEDIN
+                  </a>
+                </li>
+              )}
+            </ul>
+          </nav>
+        </div>
       </div>
-    </header>
+
+      {/* Backdrop — z-index 150: above header (100) but below sidebar (200) */}
+      {siderOpen && (
+        <div
+          onClick={() => setSiderOpen(false)}
+          aria-hidden="true"
+          style={{
+            position: 'fixed', inset: 0, zIndex: 150,
+            background: 'rgba(0,0,0,0.3)',
+          }}
+          className="lg:hidden"
+        />
+      )}
+    </>
   )
 }
