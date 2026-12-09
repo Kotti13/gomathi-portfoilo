@@ -1,0 +1,116 @@
+import fs from 'fs'
+import path from 'path'
+import { sqliteD1Adapter } from '@payloadcms/db-d1-sqlite'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { buildConfig } from 'payload'
+import { fileURLToPath } from 'url'
+import { CloudflareContext, getCloudflareContext } from '@opennextjs/cloudflare'
+import { GetPlatformProxyOptions } from 'wrangler'
+import { r2Storage } from '@payloadcms/storage-r2'
+
+// Collections
+import { Users } from './collections/Users'
+import { Media } from './collections/Media'
+import { Experience } from './collections/Experience'
+import { Activities } from './collections/Activities'
+import { LessonPlans } from './collections/LessonPlans'
+import { Videos } from './collections/Videos'
+import { CaseStudies } from './collections/CaseStudies'
+import { Qualifications } from './collections/Qualifications'
+import { CPD } from './collections/CPD'
+import { Downloads } from './collections/Downloads'
+import { ContactSubmissions } from './collections/ContactSubmissions'
+
+// Globals
+import { SiteSettings } from './globals/SiteSettings'
+import { HomePage } from './globals/HomePage'
+import { AboutPage } from './globals/AboutPage'
+
+const filename = fileURLToPath(import.meta.url)
+const dirname = path.dirname(filename)
+const realpath = (value: string) => (fs.existsSync(value) ? fs.realpathSync(value) : undefined)
+
+const isCLI = process.argv.some(
+  (value) => realpath(value) && realpath(value)!.endsWith(path.join('payload', 'bin.js')),
+)
+const isProduction = process.env.NODE_ENV === 'production'
+
+const createLog =
+  (level: string, fn: typeof console.log) =>
+  (objOrMsg: object | string, msg?: string) => {
+    if (typeof objOrMsg === 'string') {
+      fn(JSON.stringify({ level, msg: objOrMsg }))
+    } else {
+      fn(JSON.stringify({ level, ...objOrMsg, msg: msg ?? (objOrMsg as { msg?: string }).msg }))
+    }
+  }
+
+const cloudflareLogger = {
+  level: process.env.PAYLOAD_LOG_LEVEL || 'info',
+  trace: createLog('trace', console.debug),
+  debug: createLog('debug', console.debug),
+  info: createLog('info', console.log),
+  warn: createLog('warn', console.warn),
+  error: createLog('error', console.error),
+  fatal: createLog('fatal', console.error),
+  silent: () => {},
+} as any
+
+const cloudflare =
+  isCLI || !isProduction
+    ? await getCloudflareContextFromWrangler()
+    : await getCloudflareContext({ async: true })
+
+export default buildConfig({
+  admin: {
+    user: Users.slug,
+    meta: {
+      title: 'Gomathi Portfolio — Admin',
+      description: 'Content management for Gomathi Muthu portfolio',
+    },
+    importMap: {
+      baseDir: path.resolve(dirname),
+    },
+  },
+  collections: [
+    Users,
+    Media,
+    Experience,
+    Activities,
+    LessonPlans,
+    Videos,
+    CaseStudies,
+    Qualifications,
+    CPD,
+    Downloads,
+    ContactSubmissions,
+  ],
+  globals: [SiteSettings, HomePage, AboutPage],
+  editor: lexicalEditor(),
+  secret: process.env.PAYLOAD_SECRET || '',
+  typescript: {
+    outputFile: path.resolve(dirname, 'payload-types.ts'),
+  },
+  db: sqliteD1Adapter({ binding: cloudflare.env.D1 }),
+  logger: isProduction ? cloudflareLogger : undefined,
+  plugins: [
+    r2Storage({
+      bucket: cloudflare.env.R2,
+      collections: {
+        media: true,
+      },
+    }),
+  ],
+  cors: [process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'].filter(Boolean),
+  csrf: [process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'].filter(Boolean),
+})
+
+function getCloudflareContextFromWrangler(): Promise<CloudflareContext> {
+  return import(/* webpackIgnore: true */ `${'__wrangler'.replaceAll('_', '')}`).then(
+    ({ getPlatformProxy }) =>
+      getPlatformProxy({
+        environment: process.env.CLOUDFLARE_ENV,
+        remoteBindings: isProduction,
+      } satisfies GetPlatformProxyOptions),
+  )
+}
