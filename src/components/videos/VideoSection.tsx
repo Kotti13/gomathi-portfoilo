@@ -4,13 +4,15 @@ import Image from 'next/image'
 import { ArrowRight, Play, Clock } from 'lucide-react'
 import { getMediaUrl } from '@/lib/utils'
 import { heading } from '@/lib/headings'
+import { getUILabels } from '@/lib/payload-api'
 
 interface VideoSectionProps {
   videos: any[]
   headings?: any
 }
 
-export function VideoSection({ videos, headings }: VideoSectionProps) {
+export async function VideoSection({ videos, headings }: VideoSectionProps) {
+  const ui = await getUILabels()
   if (!videos?.length) return null
 
   return (
@@ -35,7 +37,7 @@ export function VideoSection({ videos, headings }: VideoSectionProps) {
             className="inline-flex items-center gap-2 text-sm font-semibold no-underline shrink-0 transition-opacity hover:opacity-70"
             style={{ color: 'hsl(var(--foreground))' }}
           >
-            All videos <ArrowRight size={14} />
+            {ui.buttons.allVideos} <ArrowRight size={14} />
           </Link>
         </div>
 

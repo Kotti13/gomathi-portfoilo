@@ -24,6 +24,8 @@ import { SiteSettings } from './globals/SiteSettings'
 import { HomePage } from './globals/HomePage'
 import { AboutPage } from './globals/AboutPage'
 import { PageHeadings } from './globals/PageHeadings'
+import { UILabels } from './globals/UILabels'
+import { withRevalidate, refreshOnDelete } from './lib/revalidate'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -33,9 +35,22 @@ export default buildConfig({
     user: Users.slug,
     meta: { title: 'Gomathi Portfolio — Admin', description: 'Content management for Gomathi Muthu' },
     importMap: { baseDir: path.resolve(dirname) },
+    components: { beforeDashboard: ['/components/admin/DeployButton#DeployButton'] },
   },
-  collections: [Users, Media, Experience, Activities, LessonPlans, Videos, CaseStudies, Qualifications, CPD, Downloads, ContactSubmissions],
-  globals: [SiteSettings, HomePage, AboutPage, PageHeadings],
+  collections: [
+    Users,
+    Media,
+    Experience,
+    Activities,
+    LessonPlans,
+    Videos,
+    CaseStudies,
+    Qualifications,
+    CPD,
+    Downloads,
+    ContactSubmissions,
+  ].map((c) => (c === Users || c === ContactSubmissions ? c : refreshOnDelete(withRevalidate(c)))),
+  globals: [SiteSettings, HomePage, AboutPage, PageHeadings, UILabels].map(withRevalidate),
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

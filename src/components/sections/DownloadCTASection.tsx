@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Download } from 'lucide-react'
 import { heading } from '@/lib/headings'
+import { getUILabels } from '@/lib/payload-api'
 
 interface DownloadCTASectionProps {
   homePage: any
@@ -9,7 +10,8 @@ interface DownloadCTASectionProps {
   headings?: any
 }
 
-export function DownloadCTASection({ homePage, settings, headings }: DownloadCTASectionProps) {
+export async function DownloadCTASection({ homePage, settings, headings }: DownloadCTASectionProps) {
+  const ui = await getUILabels()
   return (
     <section style={{ background: '#f6f6f6', padding: '6rem 0' }}>
       <div className="container mx-auto px-6 text-center" style={{ maxWidth: '1200px' }}>
@@ -26,20 +28,20 @@ export function DownloadCTASection({ homePage, settings, headings }: DownloadCTA
               style={{ display: 'inline-flex', alignItems: 'center', gap: 8, height: 48, padding: '0 1.5rem', borderRadius: '9999px', background: '#1d1d1d', color: 'white', fontSize: 16 }}
             >
               <Download size={16} strokeWidth={1.5} />
-              Download CV
+              {ui.buttons.downloadCv}
             </a>
           ) : (
             <Link href="/downloads"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 8, height: 48, padding: '0 1.5rem', borderRadius: '9999px', background: '#1d1d1d', color: 'white', fontSize: 16 }}
             >
               <Download size={16} strokeWidth={1.5} />
-              Download CV
+              {ui.buttons.downloadCv}
             </Link>
           )}
           <Link href="/activities"
             style={{ display: 'inline-flex', alignItems: 'center', gap: 8, height: 48, padding: '0 1.5rem', borderRadius: '9999px', border: '1px solid #9c9c9c', color: '#1d1d1d', fontSize: 16 }}
           >
-            Browse Activities
+            {ui.buttons.browseActivities}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>

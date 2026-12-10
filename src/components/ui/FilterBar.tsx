@@ -4,6 +4,7 @@ import React from 'react'
 import { useRouter, usePathname, useSearchParams } from 'next/navigation'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useUI } from '@/components/providers/UILabelsProvider'
 
 interface FilterOption {
   value: string
@@ -22,6 +23,7 @@ interface FilterBarProps {
 }
 
 export function FilterBar({ filters, activeFilters }: FilterBarProps) {
+  const ui = useUI()
   const router = useRouter()
   const pathname = usePathname()
 
@@ -89,7 +91,7 @@ export function FilterBar({ filters, activeFilters }: FilterBarProps) {
           style={{ color: 'hsl(var(--foreground-muted))' }}
         >
           <X size={12} />
-          Clear filters
+          {ui.buttons.clearFilters}
         </button>
       )}
     </div>

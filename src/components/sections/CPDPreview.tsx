@@ -2,10 +2,12 @@ import React from 'react'
 import Link from 'next/link'
 import { formatDate } from '@/lib/utils'
 import { heading } from '@/lib/headings'
+import { getUILabels } from '@/lib/payload-api'
 
 interface CPDPreviewProps { cpd: any[]; headings?: any }
 
-export function CPDPreview({ cpd, headings }: CPDPreviewProps) {
+export async function CPDPreview({ cpd, headings }: CPDPreviewProps) {
+  const ui = await getUILabels()
   if (!cpd?.length) return null
   return (
     <section style={{ background: '#f6f6f6', padding: '6rem 0' }}>
@@ -16,7 +18,7 @@ export function CPDPreview({ cpd, headings }: CPDPreviewProps) {
             <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, color: '#1d1d1d', margin: 0 }}>{heading(headings, 'homeCpd', 'title')}</h2>
           </div>
           <Link href="/cpd" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, height: 48, padding: '0 1.5rem', borderRadius: '9999px', border: '1px solid #9c9c9c', color: '#1d1d1d', fontSize: 18, flexShrink: 0 }} className="hover:opacity-70 transition-opacity">
-            View all
+            {ui.buttons.viewAll}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </Link>
         </div>

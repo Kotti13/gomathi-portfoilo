@@ -1,10 +1,12 @@
 import React from 'react'
 import Link from 'next/link'
 import { heading } from '@/lib/headings'
+import { getUILabels } from '@/lib/payload-api'
 
 interface InternationalSectionProps { settings: any; headings?: any }
 
-export function InternationalSection({ settings, headings }: InternationalSectionProps) {
+export async function InternationalSection({ settings, headings }: InternationalSectionProps) {
+  const ui = await getUILabels()
   return (
     <section style={{ background: '#1d1d1d', padding: '4rem 0' }}>
       <div className="container mx-auto px-6" style={{ maxWidth: '1200px' }}>
@@ -24,7 +26,7 @@ export function InternationalSection({ settings, headings }: InternationalSectio
             style={{ display: 'inline-flex', alignItems: 'center', gap: 8, height: 48, padding: '0 1.5rem', borderRadius: '9999px', border: '1px solid #9c9c9c', color: 'white', fontSize: 16, flexShrink: 0 }}
             className="hover:opacity-70 transition-opacity"
           >
-            Get in Touch
+            {ui.buttons.getInTouch}
           </Link>
         </div>
       </div>

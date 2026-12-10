@@ -2,10 +2,12 @@
 
 import React, { useState } from 'react'
 import { Send, Loader2, CheckCircle } from 'lucide-react'
+import { useUI } from '@/components/providers/UILabelsProvider'
 
 type FormState = 'idle' | 'loading' | 'success' | 'error'
 
 export function ContactForm() {
+  const ui = useUI()
   const [state, setState] = useState<FormState>('idle')
   const [errorMsg, setErrorMsg] = useState('')
 
@@ -58,10 +60,10 @@ export function ContactForm() {
       >
         <CheckCircle size={40} className="mb-4" style={{ color: 'hsl(var(--primary))' }} />
         <h3 className="text-lg font-semibold mb-2" style={{ fontFamily: 'var(--font-display)' }}>
-          Message sent!
+          {ui.contact.successTitle}
         </h3>
         <p className="text-sm" style={{ color: 'hsl(var(--foreground-muted))' }}>
-          Thank you for getting in touch. I'll respond as soon as possible.
+          {ui.contact.successText}
         </p>
       </div>
     )
@@ -79,7 +81,7 @@ export function ContactForm() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="contact-name" className="block text-sm font-medium mb-1.5">
-              Name <span aria-hidden="true" className="text-red-500">*</span>
+              {ui.contact.formName} <span aria-hidden="true" className="text-red-500">*</span>
             </label>
             <input
               id="contact-name"
@@ -87,7 +89,7 @@ export function ContactForm() {
               type="text"
               required
               autoComplete="name"
-              placeholder="Your full name"
+              placeholder={ui.contact.placeholderName}
               className="w-full px-4 py-3 rounded-xl text-sm transition-colors"
               style={{
                 border: '1px solid hsl(var(--border))',
@@ -101,7 +103,7 @@ export function ContactForm() {
 
           <div>
             <label htmlFor="contact-email" className="block text-sm font-medium mb-1.5">
-              Email <span aria-hidden="true" className="text-red-500">*</span>
+              {ui.contact.formEmail} <span aria-hidden="true" className="text-red-500">*</span>
             </label>
             <input
               id="contact-email"
@@ -109,7 +111,7 @@ export function ContactForm() {
               type="email"
               required
               autoComplete="email"
-              placeholder="your@email.com"
+              placeholder={ui.contact.placeholderEmail}
               className="w-full px-4 py-3 rounded-xl text-sm transition-colors"
               style={{
                 border: '1px solid hsl(var(--border))',
@@ -124,13 +126,13 @@ export function ContactForm() {
 
         <div>
           <label htmlFor="contact-subject" className="block text-sm font-medium mb-1.5">
-            Subject
+            {ui.contact.formSubject}
           </label>
           <input
             id="contact-subject"
             name="subject"
             type="text"
-            placeholder="E.g. Teaching opportunity, collaboration..."
+            placeholder={ui.contact.placeholderSubject}
             className="w-full px-4 py-3 rounded-xl text-sm transition-colors"
             style={{
               border: '1px solid hsl(var(--border))',
@@ -144,14 +146,14 @@ export function ContactForm() {
 
         <div>
           <label htmlFor="contact-message" className="block text-sm font-medium mb-1.5">
-            Message <span aria-hidden="true" className="text-red-500">*</span>
+            {ui.contact.formMessage} <span aria-hidden="true" className="text-red-500">*</span>
           </label>
           <textarea
             id="contact-message"
             name="message"
             required
             rows={5}
-            placeholder="Tell me about your opportunity or enquiry..."
+            placeholder={ui.contact.placeholderMessage}
             className="w-full px-4 py-3 rounded-xl text-sm transition-colors resize-none"
             style={{
               border: '1px solid hsl(var(--border))',
@@ -180,14 +182,14 @@ export function ContactForm() {
           style={{ backgroundColor: 'hsl(var(--primary))' }}
         >
           {state === 'loading' ? (
-            <><Loader2 size={16} className="animate-spin" /> Sending...</>
+            <><Loader2 size={16} className="animate-spin" /> {ui.contact.sending}</>
           ) : (
-            <><Send size={15} /> Send Message</>
+            <><Send size={15} /> {ui.contact.send}</>
           )}
         </button>
 
         <p className="text-xs" style={{ color: 'hsl(var(--foreground-subtle))' }}>
-          Your message is kept private and will only be seen by Gomathi.
+          {ui.contact.privacyNote}
         </p>
       </div>
     </form>

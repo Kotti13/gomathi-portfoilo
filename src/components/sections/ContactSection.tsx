@@ -1,11 +1,13 @@
 import React from 'react'
 import Link from 'next/link'
+import { getUILabels } from '@/lib/payload-api'
 
 interface ContactSectionProps {
   settings: any
 }
 
-export function ContactSection({ settings }: ContactSectionProps) {
+export async function ContactSection({ settings }: ContactSectionProps) {
+  const ui = await getUILabels()
   return (
     /* Fidora GetStart: full-screen, background image + black/20 overlay, centered CTA */
     <section
@@ -30,12 +32,12 @@ export function ContactSection({ settings }: ContactSectionProps) {
           maxWidth: 500, fontSize: 'clamp(2rem, 5vw, 3.5rem)',
           fontWeight: 400, lineHeight: 1.2, color: 'white', margin: 0,
         }}>
-          Let's work together
+          {ui.contact.sectionTitle}
         </h2>
 
         <div style={{ maxWidth: 364, display: 'flex', flexDirection: 'column', gap: '2.3125rem' }}>
           <p style={{ fontSize: 20, lineHeight: '1.65', color: 'white', margin: 0 }}>
-            Whether you're looking for an experienced educator, a collaborator for your school or programme, or exploring international partnership opportunities — I'd love to hear from you.
+            {ui.contact.sectionText}
           </p>
 
           {/* White pill button — fidora GetStart exact */}
@@ -52,7 +54,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                 }}
                 className="hover:opacity-88"
               >
-                Send Email
+                {ui.buttons.sendEmail}
               </a>
             )}
             <Link
@@ -69,7 +71,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
               }}
               className="hover:opacity-85"
             >
-              Contact Form
+              {ui.buttons.contactForm}
             </Link>
           </div>
         </div>

@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { getUILabels } from '@/lib/payload-api'
 
 interface PaginationProps {
   currentPage: number
@@ -10,7 +11,8 @@ interface PaginationProps {
   params?: Record<string, string | undefined>
 }
 
-export function Pagination({ currentPage, totalPages, baseUrl, params = {} }: PaginationProps) {
+export async function Pagination({ currentPage, totalPages, baseUrl, params = {} }: PaginationProps) {
+  const ui = await getUILabels()
   const buildUrl = (page: number) => {
     const searchParams = new URLSearchParams()
     Object.entries(params).forEach(([k, v]) => {
@@ -32,14 +34,14 @@ export function Pagination({ currentPage, totalPages, baseUrl, params = {} }: Pa
           style={{ border: '1px solid hsl(var(--border))', color: 'hsl(var(--foreground-muted))' }}
           aria-label="Previous page"
         >
-          <ChevronLeft size={14} /> Prev
+          <ChevronLeft size={14} /> {ui.buttons.prev}
         </Link>
       ) : (
         <span
           className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium opacity-40 cursor-not-allowed"
           aria-disabled="true"
         >
-          <ChevronLeft size={14} /> Prev
+          <ChevronLeft size={14} /> {ui.buttons.prev}
         </span>
       )}
 
@@ -71,14 +73,14 @@ export function Pagination({ currentPage, totalPages, baseUrl, params = {} }: Pa
           style={{ border: '1px solid hsl(var(--border))', color: 'hsl(var(--foreground-muted))' }}
           aria-label="Next page"
         >
-          Next <ChevronRight size={14} />
+          {ui.buttons.next} <ChevronRight size={14} />
         </Link>
       ) : (
         <span
           className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium opacity-40 cursor-not-allowed"
           aria-disabled="true"
         >
-          Next <ChevronRight size={14} />
+          {ui.buttons.next} <ChevronRight size={14} />
         </span>
       )}
     </nav>

@@ -3,21 +3,22 @@
 import React, { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useUI } from '@/components/providers/UILabelsProvider'
 
 interface NavProps {
   settings: any
   initialTheme?: 'transparent' | 'light' | 'dark'
 }
 
-const navLinks = [
-  { label: 'ABOUT',          href: '/about' },
-  { label: 'EXPERIENCE',     href: '/experience' },
-  { label: 'ACTIVITIES',     href: '/activities' },
-  { label: 'LESSON PLANS',   href: '/lesson-plans' },
-  { label: 'QUALIFICATIONS', href: '/qualifications' },
-]
-
 export function Navigation({ settings, initialTheme = 'transparent' }: NavProps) {
+  const ui = useUI()
+  const navLinks = [
+    { label: ui.nav.about,          href: '/about' },
+    { label: ui.nav.experience,     href: '/experience' },
+    { label: ui.nav.activities,     href: '/activities' },
+    { label: ui.nav.lessonPlans,    href: '/lesson-plans' },
+    { label: ui.nav.qualifications, href: '/qualifications' },
+  ]
   const [siderOpen, setSiderOpen] = useState(false)
   const pathname = usePathname()
   const headerRef = useRef<HTMLElement>(null)
@@ -225,7 +226,7 @@ export function Navigation({ settings, initialTheme = 'transparent' }: NavProps)
           {/* Nav links — fidora style with bottom border */}
           <nav className="mt-10">
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 0 }}>
-              {[...navLinks, { label: 'CONTACT', href: '/contact' }].map((item) => (
+              {[...navLinks, { label: ui.nav.contact, href: '/contact' }].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}

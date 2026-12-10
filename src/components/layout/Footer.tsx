@@ -1,11 +1,13 @@
 import React from 'react'
 import Link from 'next/link'
+import { getUILabels } from '@/lib/payload-api'
 
 interface FooterProps {
   settings: any
 }
 
-export function Footer({ settings }: FooterProps) {
+export async function Footer({ settings }: FooterProps) {
+  const ui = await getUILabels()
   const year = new Date().getFullYear()
   const name = settings?.profileName || 'Gomathi Muthu'
   const email = settings?.email
@@ -14,12 +16,12 @@ export function Footer({ settings }: FooterProps) {
   const linkedin = settings?.linkedin
 
   const navLinks = [
-    { href: '/about',          label: 'About' },
-    { href: '/experience',     label: 'Experience' },
-    { href: '/activities',     label: 'Activities' },
-    { href: '/lesson-plans',   label: 'Lesson Plans' },
-    { href: '/qualifications', label: 'Qualifications' },
-    { href: '/contact',        label: 'Contact' },
+    { href: '/about',          label: ui.footer.linkAbout },
+    { href: '/experience',     label: ui.footer.linkExperience },
+    { href: '/activities',     label: ui.footer.linkActivities },
+    { href: '/lesson-plans',   label: ui.footer.linkLessonPlans },
+    { href: '/qualifications', label: ui.footer.linkQualifications },
+    { href: '/contact',        label: ui.footer.linkContact },
   ]
 
   return (
@@ -95,7 +97,7 @@ export function Footer({ settings }: FooterProps) {
             >
               {/* Navigate */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                <p style={{ fontSize: 20, lineHeight: '18px', color: 'white', margin: 0 }}>NAVIGATE</p>
+                <p style={{ fontSize: 20, lineHeight: '18px', color: 'white', margin: 0 }}>{ui.footer.navigate}</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {navLinks.map((link) => (
                     <Link
@@ -112,7 +114,7 @@ export function Footer({ settings }: FooterProps) {
 
               {/* Connect */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                <p style={{ fontSize: 20, lineHeight: '18px', color: 'white', margin: 0 }}>CONNECT</p>
+                <p style={{ fontSize: 20, lineHeight: '18px', color: 'white', margin: 0 }}>{ui.footer.connect}</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                   {linkedin && (
                     <a href={linkedin} target="_blank" rel="noopener noreferrer"
@@ -122,7 +124,7 @@ export function Footer({ settings }: FooterProps) {
                       <svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                         <path d="M19.25 0H2.75A2.75 2.75 0 000 2.75v16.5A2.75 2.75 0 002.75 22h16.5A2.75 2.75 0 0022 19.25V2.75A2.75 2.75 0 0019.25 0zM7.333 18.333H4.583V8.25h2.75v10.083zM5.958 7.04a1.604 1.604 0 110-3.207 1.604 1.604 0 010 3.207zm12.375 11.293h-2.75v-5.5c0-1.375-.413-2.063-1.512-2.063-1.238 0-1.863.834-1.863 2.063v5.5h-2.75V8.25h2.75v1.237C12.76 8.526 13.75 8.25 15.125 8.25c2.063 0 3.208 1.238 3.208 3.78v6.303z"/>
                       </svg>
-                      LinkedIn
+                      {ui.footer.linkedin}
                     </a>
                   )}
                   {settings?.cvFile && (
@@ -130,7 +132,7 @@ export function Footer({ settings }: FooterProps) {
                       style={{ fontSize: 18, color: 'rgba(255,255,255,0.66)', whiteSpace: 'nowrap', transition: 'color 0.2s' }}
                       className="hover:text-white"
                     >
-                      Download CV
+                      {ui.buttons.downloadCv}
                     </a>
                   )}
                 </div>
@@ -157,16 +159,16 @@ export function Footer({ settings }: FooterProps) {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexShrink: 0, whiteSpace: 'nowrap' }}>
               <Link href="/downloads" style={{ fontSize: 20, color: 'white', letterSpacing: '-0.44px', transition: 'color 0.2s' }} className="hover:opacity-80">
-                Downloads
+                {ui.footer.downloads}
               </Link>
               <span style={{ width: 1, height: 22, background: 'rgba(255,255,255,0.35)' }} />
               <Link href="/contact" style={{ fontSize: 20, color: 'white', letterSpacing: '-0.44px', transition: 'color 0.2s' }} className="hover:opacity-80">
-                Contact
+                {ui.footer.linkContact}
               </Link>
             </div>
             <div style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)', flexShrink: 0 }} className="sm:text-right">
               <p style={{ margin: 0, whiteSpace: 'nowrap' }}>© {year} {name}.</p>
-              <p style={{ margin: 0, whiteSpace: 'nowrap' }}>All Rights Reserved.</p>
+              <p style={{ margin: 0, whiteSpace: 'nowrap' }}>{ui.footer.rightsReserved}</p>
             </div>
           </div>
         </div>
@@ -213,7 +215,7 @@ export function Footer({ settings }: FooterProps) {
           {/* Nav + Connect row */}
           <div style={{ marginBottom: '4rem', display: 'flex', justifyContent: 'flex-end', gap: 27 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-              <p style={{ fontSize: 16, color: 'white', margin: 0 }}>NAVIGATE</p>
+              <p style={{ fontSize: 16, color: 'white', margin: 0 }}>{ui.footer.navigate}</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 {navLinks.slice(0, 5).map((link) => (
                   <Link key={link.href} href={link.href}
@@ -226,14 +228,14 @@ export function Footer({ settings }: FooterProps) {
               </div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-              <p style={{ fontSize: 16, color: 'white', margin: 0 }}>CONNECT</p>
+              <p style={{ fontSize: 16, color: 'white', margin: 0 }}>{ui.footer.connect}</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                 {linkedin && (
                   <a href={linkedin} target="_blank" rel="noopener noreferrer"
                     style={{ fontSize: 14, color: 'rgba(255,255,255,0.66)', whiteSpace: 'nowrap' }}
                     className="hover:text-white transition-colors"
                   >
-                    LinkedIn
+                    {ui.footer.linkedin}
                   </a>
                 )}
                 {email && (
@@ -241,7 +243,7 @@ export function Footer({ settings }: FooterProps) {
                     style={{ fontSize: 14, color: 'rgba(255,255,255,0.66)', whiteSpace: 'nowrap' }}
                     className="hover:text-white transition-colors"
                   >
-                    Email
+                    {ui.footer.email}
                   </a>
                 )}
               </div>
@@ -251,16 +253,16 @@ export function Footer({ settings }: FooterProps) {
           {/* Copyright */}
           <div style={{ marginBottom: '4rem', fontSize: 16, lineHeight: '28px', color: 'rgba(255,255,255,0.7)' }}>
             <p style={{ margin: 0 }}>© {year} {name}.</p>
-            <p style={{ margin: 0 }}>All Rights Reserved.</p>
+            <p style={{ margin: 0 }}>{ui.footer.rightsReserved}</p>
           </div>
 
           {/* Legal links */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
             <Link href="/downloads" style={{ fontSize: 18, color: 'white', paddingRight: 18, borderRight: '1px solid rgba(255,255,255,0.35)' }}>
-              Downloads
+              {ui.footer.downloads}
             </Link>
             <Link href="/contact" style={{ fontSize: 18, color: 'white' }}>
-              Contact
+              {ui.footer.linkContact}
             </Link>
           </div>
         </div>

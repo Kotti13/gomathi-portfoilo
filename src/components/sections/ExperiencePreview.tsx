@@ -5,6 +5,7 @@ import { gsap, useGSAP } from '@/lib/gsap'
 import Link from 'next/link'
 import { formatYearRange } from '@/lib/utils'
 import { heading } from '@/lib/headings'
+import { useUI } from '@/components/providers/UILabelsProvider'
 
 interface ExperiencePreviewProps {
   experience: any[]
@@ -12,6 +13,7 @@ interface ExperiencePreviewProps {
 }
 
 export function ExperiencePreview({ headings, experience }: ExperiencePreviewProps) {
+  const ui = useUI()
   const root = useRef<HTMLElement>(null)
 
   useGSAP(() => {
@@ -52,7 +54,7 @@ export function ExperiencePreview({ headings, experience }: ExperiencePreviewPro
             }}
             className="hover:opacity-70 transition-opacity"
           >
-            Full timeline
+            {ui.buttons.fullTimeline}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
@@ -98,7 +100,7 @@ export function ExperiencePreview({ headings, experience }: ExperiencePreviewPro
                     letterSpacing: '0.05em',
                     marginBottom: '0.5rem',
                   }}>
-                    Current
+                    {ui.buttons.currentRole}
                   </span>
                 )}
                 <p style={{ fontSize: 16, color: '#9c9c9c', margin: 0 }}>

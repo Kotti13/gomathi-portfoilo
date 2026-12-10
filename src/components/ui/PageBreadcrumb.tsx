@@ -1,6 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
+import { getUILabels } from '@/lib/payload-api'
 
 interface BreadcrumbItem {
   label: string
@@ -11,7 +12,8 @@ interface PageBreadcrumbProps {
   items: BreadcrumbItem[]
 }
 
-export function PageBreadcrumb({ items }: PageBreadcrumbProps) {
+export async function PageBreadcrumb({ items }: PageBreadcrumbProps) {
+  const ui = await getUILabels()
   return (
     <nav aria-label="Breadcrumb">
       <ol className="flex items-center gap-1 list-none p-0 m-0 flex-wrap">
@@ -21,7 +23,7 @@ export function PageBreadcrumb({ items }: PageBreadcrumbProps) {
             className="text-xs font-medium no-underline transition-colors"
             style={{ color: 'hsl(var(--foreground-subtle))' }}
           >
-            Home
+            {ui.buttons.home}
           </Link>
         </li>
         {items.map((item, i) => (

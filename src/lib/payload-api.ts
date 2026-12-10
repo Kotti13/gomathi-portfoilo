@@ -6,6 +6,8 @@
 
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
+import { cache } from 'react'
+import { resolveUI } from '@/lib/uiLabels'
 
 async function getPayloadClient() {
   return getPayload({ config: configPromise })
@@ -33,6 +35,17 @@ export async function getPageHeadings() {
     return null
   }
 }
+
+// ── UI Labels ─────────────────────────────────────────────────────────────
+
+export const getUILabels = cache(async () => {
+  try {
+    const payload = await getPayloadClient()
+    return resolveUI(await payload.findGlobal({ slug: 'ui-labels' }))
+  } catch {
+    return resolveUI(null)
+  }
+})
 
 // ── Home Page ─────────────────────────────────────────────────────────────
 

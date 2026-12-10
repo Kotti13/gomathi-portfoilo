@@ -7,6 +7,7 @@ import 'dotenv/config'
 import { getPayload } from 'payload'
 import config from '../src/payload.config'
 import { HEADING_DEFAULTS } from '../src/lib/headings'
+import { UI_DEFAULTS } from '../src/lib/uiLabels'
 
 const lexical = (...paragraphs: string[]) => ({
   root: {
@@ -109,6 +110,25 @@ async function main() {
     await payload.updateGlobal({ slug: 'page-headings', data: phData as any })
     console.log(`seeded page-headings: ${phCount} fields`)
   } else console.log('skip: page-headings (nothing empty)')
+
+  // UI labels: fill each empty label individually.
+  const ui: any = await payload.findGlobal({ slug: 'ui-labels' })
+  const uiData: Record<string, Record<string, string>> = {}
+  let uiCount = 0
+  for (const [group, fields] of Object.entries(UI_DEFAULTS) as [string, any][]) {
+    uiData[group] = { ...(ui?.[group] || {}) }
+    for (const [k, def] of Object.entries(fields)) {
+      if (k === '_label') continue
+      if (!uiData[group][k]) {
+        uiData[group][k] = def as string
+        uiCount++
+      }
+    }
+  }
+  if (uiCount > 0) {
+    await payload.updateGlobal({ slug: 'ui-labels', data: uiData as any })
+    console.log(`seeded ui-labels: ${uiCount} fields`)
+  } else console.log('skip: ui-labels (nothing empty)')
 
   process.exit(0)
 }

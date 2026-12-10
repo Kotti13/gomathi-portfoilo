@@ -4,7 +4,8 @@ import '../globals.css'
 import { Navigation } from '@/components/navigation/Navigation'
 import { Footer } from '@/components/layout/Footer'
 import { ScrollAnimations } from '@/components/layout/ScrollAnimations'
-import { getSiteSettings } from '@/lib/payload-api'
+import { getSiteSettings, getUILabels } from '@/lib/payload-api'
+import { UILabelsProvider } from '@/components/providers/UILabelsProvider'
 
 // Questrial — exact font used in Fidora
 const questrial = Questrial({
@@ -36,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSiteSettings()
+  const [settings, ui] = await Promise.all([getSiteSettings(), getUILabels()])
 
   return (
     <html lang="en" className={questrial.variable}>
@@ -48,6 +49,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         `}</style>
       </head>
       <body>
+        <UILabelsProvider value={ui}>
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <ScrollAnimations />
         <Navigation settings={settings} initialTheme="transparent" />
@@ -55,6 +57,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           {children}
         </main>
         <Footer settings={settings} />
+        </UILabelsProvider>
       </body>
     </html>
   )

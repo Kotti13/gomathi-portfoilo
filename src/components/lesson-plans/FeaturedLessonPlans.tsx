@@ -4,13 +4,15 @@ import Image from 'next/image'
 import { ArrowRight, Clock } from 'lucide-react'
 import { getMediaUrl, AGE_GROUP_LABELS, LEARNING_AREA_LABELS } from '@/lib/utils'
 import { heading } from '@/lib/headings'
+import { getUILabels } from '@/lib/payload-api'
 
 interface FeaturedLessonPlansProps {
   lessonPlans: any[]
   headings?: any
 }
 
-export function FeaturedLessonPlans({ lessonPlans, headings }: FeaturedLessonPlansProps) {
+export async function FeaturedLessonPlans({ lessonPlans, headings }: FeaturedLessonPlansProps) {
+  const ui = await getUILabels()
   if (!lessonPlans?.length) return null
 
   return (
@@ -35,7 +37,7 @@ export function FeaturedLessonPlans({ lessonPlans, headings }: FeaturedLessonPla
             className="inline-flex items-center gap-2 text-sm font-semibold no-underline shrink-0 transition-opacity hover:opacity-70"
             style={{ color: 'hsl(var(--foreground-dark))' }}
           >
-            All lesson plans <ArrowRight size={14} />
+            {ui.buttons.allLessonPlans} <ArrowRight size={14} />
           </Link>
         </div>
 
@@ -128,7 +130,7 @@ export function FeaturedLessonPlans({ lessonPlans, headings }: FeaturedLessonPla
                     className="flex items-center gap-1 text-sm font-medium"
                     style={{ color: 'hsl(0 0% 62%)' }}
                   >
-                    View plan
+                    {ui.buttons.viewPlan}
                     <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>

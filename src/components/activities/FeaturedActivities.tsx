@@ -4,10 +4,12 @@ import Image from 'next/image'
 import { Clock } from 'lucide-react'
 import { getMediaUrl, AGE_GROUP_LABELS, LEARNING_AREA_LABELS } from '@/lib/utils'
 import { heading } from '@/lib/headings'
+import { getUILabels } from '@/lib/payload-api'
 
 interface FeaturedActivitiesProps { activities: any[]; headings?: any }
 
-export function FeaturedActivities({ activities, headings }: FeaturedActivitiesProps) {
+export async function FeaturedActivities({ activities, headings }: FeaturedActivitiesProps) {
+  const ui = await getUILabels()
   if (!activities?.length) return null
   return (
     <section style={{ background: '#f6f6f6', padding: '6rem 0', minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
@@ -18,7 +20,7 @@ export function FeaturedActivities({ activities, headings }: FeaturedActivitiesP
             <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, color: '#1d1d1d', margin: 0 }}>{heading(headings, 'homeActivities', 'title')}</h2>
           </div>
           <Link href="/activities" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, height: 48, padding: '0 1.5rem', borderRadius: '9999px', border: '1px solid #9c9c9c', color: '#1d1d1d', fontSize: 18, flexShrink: 0 }} className="hover:opacity-70 transition-opacity">
-            All activities
+            {ui.buttons.allActivities}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </Link>
         </div>

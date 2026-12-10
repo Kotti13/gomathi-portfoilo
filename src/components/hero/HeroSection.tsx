@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Download } from 'lucide-react'
 import { getMediaUrl } from '@/lib/utils'
 import { gsap, useGSAP } from '@/lib/gsap'
+import { useUI } from '@/components/providers/UILabelsProvider'
 
 interface HeroProps {
   homePage: any
@@ -14,6 +15,7 @@ interface HeroProps {
 const STATIC_HERO = '/images/hero/hero-profile.jpg'
 
 export function HeroSection({ homePage, settings }: HeroProps) {
+  const ui = useUI()
   const name     = homePage?.heroTitle || settings?.profileName || 'Gomathi Muthu'
   const subtitle = homePage?.heroSubtitle || settings?.profileRole || 'Early Years & SEND Specialist'
   const desc     = homePage?.heroDescription ||
@@ -193,7 +195,7 @@ export function HeroSection({ homePage, settings }: HeroProps) {
                 }}
                 className="hover:opacity-88"
               >
-                Explore Portfolio
+                {ui.buttons.explorePortfolio}
               </Link>
 
               {/* Secondary — glass outline pill */}
@@ -214,7 +216,7 @@ export function HeroSection({ homePage, settings }: HeroProps) {
                   className="hover:opacity-85"
                 >
                   <Download size={16} strokeWidth={1.5} />
-                  Download CV
+                  {ui.buttons.downloadCv}
                 </a>
               ) : (
                 <Link
@@ -232,7 +234,7 @@ export function HeroSection({ homePage, settings }: HeroProps) {
                   className="hover:opacity-85"
                 >
                   <Download size={16} strokeWidth={1.5} />
-                  Download CV
+                  {ui.buttons.downloadCv}
                 </Link>
               )}
             </div>
