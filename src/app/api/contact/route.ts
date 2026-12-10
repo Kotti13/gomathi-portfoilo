@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
+import { notifyContactSubmission } from '@/lib/notify'
 
 export async function POST(req: NextRequest) {
   try {
@@ -31,17 +32,22 @@ export async function POST(req: NextRequest) {
 
     const payload = await getPayload({ config: configPromise })
 
+    const data = {
+      name: sanitize(name).slice(0, 100),
+      email: sanitize(email).slice(0, 200),
+      subject: sanitize(subject || '').slice(0, 200),
+      message: sanitize(message),
+      source: sanitize(source || '').slice(0, 100),
+    }
+
     await payload.create({
       collection: 'contact-submissions',
-      data: {
-        name: sanitize(name).slice(0, 100),
-        email: sanitize(email).slice(0, 200),
-        subject: sanitize(subject || '').slice(0, 200),
-        message: sanitize(message),
-        source: sanitize(source || '').slice(0, 100),
-        honeypot: '',
-      },
+      data: { ...data, honeypot: '' },
     })
+
+    // Email Gomathi (best effort: the submission is already saved above).
+    const settings: any = await payload.findGlobal({ slug: 'site-settings' }).catch(() => null)
+    await notifyContactSubmission(data, settings?.email)
 
     return NextResponse.json({ ok: true })
   } catch (err) {
