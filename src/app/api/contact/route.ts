@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
     })
 
     // Email Gomathi (best effort: the submission is already saved above).
-    const settings: any = await payload.findGlobal({ slug: 'site-settings' }).catch(() => null)
+    const settings: any = await payload.findGlobal({ slug: 'site-settings' }).catch((): null => null)
     await notifyContactSubmission(data, settings?.email)
 
     return NextResponse.json({ ok: true })
