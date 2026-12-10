@@ -1,9 +1,10 @@
 import React from 'react'
 import Link from 'next/link'
+import { heading } from '@/lib/headings'
 
-interface InternationalSectionProps { settings: any }
+interface InternationalSectionProps { settings: any; headings?: any }
 
-export function InternationalSection({ settings }: InternationalSectionProps) {
+export function InternationalSection({ settings, headings }: InternationalSectionProps) {
   return (
     <section style={{ background: '#1d1d1d', padding: '4rem 0' }}>
       <div className="container mx-auto px-6" style={{ maxWidth: '1200px' }}>
@@ -14,7 +15,7 @@ export function InternationalSection({ settings }: InternationalSectionProps) {
           className="md:flex-row md:items-center md:justify-between"
         >
           <div>
-            <div className="badge-white mb-4">International</div>
+            <div className="badge-white mb-4">{heading(headings, 'homeInternational', 'badge')}</div>
             <p style={{ fontSize: 20, color: 'rgba(255,255,255,0.7)', maxWidth: 600, margin: 0, lineHeight: '1.65' }}>
               {settings?.internationalStatement || 'Open to teaching, consultancy, and curriculum development opportunities internationally, particularly in early years and inclusive education settings.'}
             </p>

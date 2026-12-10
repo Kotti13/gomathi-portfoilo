@@ -1,5 +1,6 @@
+import { heading } from '@/lib/headings'
 import type { Metadata } from 'next'
-import { getActivities } from '@/lib/payload-api'
+import { getActivities, getPageHeadings } from '@/lib/payload-api'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { ActivityCard } from '@/components/activities/FeaturedActivities'
 import { FilterBar } from '@/components/ui/FilterBar'
@@ -18,6 +19,7 @@ interface ActivitiesPageProps {
 }
 
 export default async function ActivitiesPage({ searchParams }: ActivitiesPageProps) {
+  const headings = await getPageHeadings()
   const params = await searchParams
   const { age, area, page: pageParam } = params
   const page = parseInt(pageParam || '1', 10)
@@ -31,8 +33,8 @@ export default async function ActivitiesPage({ searchParams }: ActivitiesPagePro
   return (
     <>
       <PageHeader
-        eyebrow="Portfolio"
-        title="Activities"
+        eyebrow={heading(headings, 'pageActivities', 'badge')}
+        title={heading(headings, 'pageActivities', 'title')}
         description={`${totalDocs} ${totalDocs === 1 ? 'activity' : 'activities'} demonstrating play-based, inclusive early years practice.`}
       />
 

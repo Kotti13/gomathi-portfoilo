@@ -1,6 +1,7 @@
+import { heading } from '@/lib/headings'
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { getSiteSettings, getAboutPage } from '@/lib/payload-api'
+import { getSiteSettings, getAboutPage, getPageHeadings } from '@/lib/payload-api'
 import { RichText } from '@/components/ui/RichText'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { getMediaUrl } from '@/lib/utils'
@@ -11,15 +12,16 @@ export const metadata: Metadata = {
 }
 
 export default async function AboutPage() {
+  const headings = await getPageHeadings()
   const [settings, about] = await Promise.all([getSiteSettings(), getAboutPage()])
   const profileImageUrl = getMediaUrl(about?.profileImage || settings?.profileImage)
 
   return (
     <>
       <PageHeader
-        eyebrow="About Me"
+        eyebrow={heading(headings, 'pageAbout', 'badge')}
         title={about?.title || 'Educator, Advocate, Lifelong Learner.'}
-        description="Dedicated to inclusive, child-centred practice in Early Years education and SEND support."
+        description={heading(headings, 'pageAbout', 'description')}
       />
 
       <section style={{ background: 'white', padding: '6rem 0' }}>

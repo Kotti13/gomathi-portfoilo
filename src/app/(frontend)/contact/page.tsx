@@ -1,5 +1,6 @@
+import { heading } from '@/lib/headings'
 import type { Metadata } from 'next'
-import { getSiteSettings } from '@/lib/payload-api'
+import { getSiteSettings, getPageHeadings } from '@/lib/payload-api'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { ContactForm } from '@/components/forms/ContactForm'
 
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 }
 
 export default async function ContactPage() {
+  const headings = await getPageHeadings()
   const settings = await getSiteSettings()
 
   const contactItems = [
@@ -20,7 +22,7 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Get in Touch" title="Contact" description="I'd love to hear about your school, programme, or collaboration opportunity." />
+      <PageHeader eyebrow={heading(headings, 'pageContact', 'badge')} title={heading(headings, 'pageContact', 'title')} description={heading(headings, 'pageContact', 'description')} />
 
       <section style={{ background: 'white', padding: '6rem 0' }}>
         <div className="container mx-auto px-6" style={{ maxWidth: '1200px' }}>

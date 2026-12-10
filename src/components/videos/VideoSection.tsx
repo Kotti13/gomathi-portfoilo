@@ -3,12 +3,14 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, Play, Clock } from 'lucide-react'
 import { getMediaUrl } from '@/lib/utils'
+import { heading } from '@/lib/headings'
 
 interface VideoSectionProps {
   videos: any[]
+  headings?: any
 }
 
-export function VideoSection({ videos }: VideoSectionProps) {
+export function VideoSection({ videos, headings }: VideoSectionProps) {
   if (!videos?.length) return null
 
   return (
@@ -19,13 +21,13 @@ export function VideoSection({ videos }: VideoSectionProps) {
       <div className="container-custom py-20 lg:py-28">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
-            <span className="section-chip mb-5 block w-fit">Practice in Action</span>
+            <span className="section-chip mb-5 block w-fit">{heading(headings, 'homeVideos', 'badge')}</span>
             <h2
               id="videos-heading"
               className="text-section-heading"
               style={{ color: 'hsl(var(--foreground))' }}
             >
-              Video Portfolio
+              {heading(headings, 'homeVideos', 'title')}
             </h2>
           </div>
           <Link

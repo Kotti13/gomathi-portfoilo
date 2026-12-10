@@ -1,6 +1,6 @@
 // @ts-nocheck
 import type { Metadata } from 'next'
-import { getSiteSettings, getHomePage, getExperience, getActivities, getLessonPlans, getVideos, getQualifications, getCPD } from '@/lib/payload-api'
+import { getSiteSettings, getHomePage, getExperience, getActivities, getLessonPlans, getVideos, getQualifications, getCPD, getPageHeadings } from '@/lib/payload-api'
 import { HeroSection } from '@/components/hero/HeroSection'
 import { StatisticsSection } from '@/components/sections/StatisticsSection'
 import { IntroSection } from '@/components/sections/IntroSection'
@@ -37,8 +37,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [settings, homePage, experience, activitiesRes, lessonPlansRes, videosRes, qualifications, cpd] =
+  const [headings, settings, homePage, experience, activitiesRes, lessonPlansRes, videosRes, qualifications, cpd] =
     await Promise.all([
+      getPageHeadings(),
       getSiteSettings(),
       getHomePage(),
       getExperience(),
@@ -63,35 +64,35 @@ export default async function HomePage() {
 
       <IntroSection homePage={homePage} />
 
-      <ExperiencePreview experience={experience.slice(0, 4)} />
+      <ExperiencePreview experience={experience.slice(0, 4)} headings={headings} />
 
       <SpecialismSection homePage={homePage} />
 
       {featuredActivities.length > 0 && (
-        <FeaturedActivities activities={featuredActivities} />
+        <FeaturedActivities activities={featuredActivities} headings={headings} />
       )}
 
       {featuredLessonPlans.length > 0 && (
-        <FeaturedLessonPlans lessonPlans={featuredLessonPlans} />
+        <FeaturedLessonPlans lessonPlans={featuredLessonPlans} headings={headings} />
       )}
 
       {featuredVideos.length > 0 && (
-        <VideoSection videos={featuredVideos} />
+        <VideoSection videos={featuredVideos} headings={headings} />
       )}
 
       {qualifications.length > 0 && (
-        <QualificationsPreview qualifications={qualifications.slice(0, 4)} />
+        <QualificationsPreview qualifications={qualifications.slice(0, 4)} headings={headings} />
       )}
 
       {cpd.length > 0 && (
-        <CPDPreview cpd={cpd.slice(0, 4)} />
+        <CPDPreview cpd={cpd.slice(0, 4)} headings={headings} />
       )}
 
-      <ValuesSection homePage={homePage} />
+      <ValuesSection homePage={homePage} headings={headings} />
 
-      <InternationalSection settings={settings} />
+      <InternationalSection settings={settings} headings={headings} />
 
-      <DownloadCTASection homePage={homePage} settings={settings} />
+      <DownloadCTASection homePage={homePage} settings={settings} headings={headings} />
 
       <ContactSection settings={settings} />
     </>

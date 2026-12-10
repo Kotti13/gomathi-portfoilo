@@ -1,5 +1,6 @@
+import { heading } from '@/lib/headings'
 import type { Metadata } from 'next'
-import { getCPD } from '@/lib/payload-api'
+import { getCPD, getPageHeadings } from '@/lib/payload-api'
 import { getMediaUrl } from '@/lib/utils'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 }
 
 export default async function CPDPage() {
+  const headings = await getPageHeadings()
   const [completed, planned] = await Promise.all([
     getCPD({ status: 'completed' }),
     getCPD({ status: 'planned' }),
@@ -21,9 +23,9 @@ export default async function CPDPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Lifelong Learning"
-        title="Professional Development"
-        description="A commitment to continuous growth and staying at the forefront of early years and SEND practice."
+        eyebrow={heading(headings, 'pageCpd', 'badge')}
+        title={heading(headings, 'pageCpd', 'title')}
+        description={heading(headings, 'pageCpd', 'description')}
       />
 
       <div className="container-custom py-12 lg:py-16">

@@ -3,18 +3,19 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Clock } from 'lucide-react'
 import { getMediaUrl, AGE_GROUP_LABELS, LEARNING_AREA_LABELS } from '@/lib/utils'
+import { heading } from '@/lib/headings'
 
-interface FeaturedActivitiesProps { activities: any[] }
+interface FeaturedActivitiesProps { activities: any[]; headings?: any }
 
-export function FeaturedActivities({ activities }: FeaturedActivitiesProps) {
+export function FeaturedActivities({ activities, headings }: FeaturedActivitiesProps) {
   if (!activities?.length) return null
   return (
     <section style={{ background: '#f6f6f6', padding: '6rem 0', minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
       <div className="container mx-auto px-6" style={{ maxWidth: '1200px', width: '100%' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '3.5rem', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
-            <div className="badge-dark mb-6">Portfolio</div>
-            <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, color: '#1d1d1d', margin: 0 }}>Selected Activities</h2>
+            <div className="badge-dark mb-6">{heading(headings, 'homeActivities', 'badge')}</div>
+            <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, color: '#1d1d1d', margin: 0 }}>{heading(headings, 'homeActivities', 'title')}</h2>
           </div>
           <Link href="/activities" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, height: 48, padding: '0 1.5rem', borderRadius: '9999px', border: '1px solid #9c9c9c', color: '#1d1d1d', fontSize: 18, flexShrink: 0 }} className="hover:opacity-70 transition-opacity">
             All activities

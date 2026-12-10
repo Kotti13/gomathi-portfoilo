@@ -1,5 +1,6 @@
+import { heading } from '@/lib/headings'
 import type { Metadata } from 'next'
-import { getLessonPlans } from '@/lib/payload-api'
+import { getLessonPlans, getPageHeadings } from '@/lib/payload-api'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { FilterBar } from '@/components/ui/FilterBar'
@@ -20,6 +21,7 @@ interface LessonPlansPageProps {
 }
 
 export default async function LessonPlansPage({ searchParams }: LessonPlansPageProps) {
+  const headings = await getPageHeadings()
   const params = await searchParams
   const { age, area, page: pageParam } = params
   const page = parseInt(pageParam || '1', 10)
@@ -33,8 +35,8 @@ export default async function LessonPlansPage({ searchParams }: LessonPlansPageP
   return (
     <>
       <PageHeader
-        eyebrow="Planning"
-        title="Lesson Plans"
+        eyebrow={heading(headings, 'pageLessonPlans', 'badge')}
+        title={heading(headings, 'pageLessonPlans', 'title')}
         description={`${totalDocs} lesson ${totalDocs === 1 ? 'plan' : 'plans'} showing structured, inclusive approaches to early years learning.`}
       />
 

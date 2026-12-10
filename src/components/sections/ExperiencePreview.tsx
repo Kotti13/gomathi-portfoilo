@@ -4,12 +4,14 @@ import React, { useRef } from 'react'
 import { gsap, useGSAP } from '@/lib/gsap'
 import Link from 'next/link'
 import { formatYearRange } from '@/lib/utils'
+import { heading } from '@/lib/headings'
 
 interface ExperiencePreviewProps {
   experience: any[]
+  headings?: any
 }
 
-export function ExperiencePreview({ experience }: ExperiencePreviewProps) {
+export function ExperiencePreview({ headings, experience }: ExperiencePreviewProps) {
   const root = useRef<HTMLElement>(null)
 
   useGSAP(() => {
@@ -35,9 +37,9 @@ export function ExperiencePreview({ experience }: ExperiencePreviewProps) {
         {/* Header */}
         <div className="mb-14 flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="badge-dark mb-6">Professional Journey</div>
+            <div className="badge-dark mb-6">{heading(headings, 'homeExperience', 'badge')}</div>
             <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, lineHeight: 1.35, color: '#1d1d1d', margin: 0 }}>
-              Career Timeline
+              {heading(headings, 'homeExperience', 'title')}
             </h2>
           </div>
           <Link

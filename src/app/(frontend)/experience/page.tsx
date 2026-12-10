@@ -1,5 +1,6 @@
+import { heading } from '@/lib/headings'
 import type { Metadata } from 'next'
-import { getExperience } from '@/lib/payload-api'
+import { getExperience, getPageHeadings } from '@/lib/payload-api'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Timeline } from '@/components/timeline/Timeline'
 
@@ -10,14 +11,15 @@ export const metadata: Metadata = {
 }
 
 export default async function ExperiencePage() {
+  const headings = await getPageHeadings()
   const experience = await getExperience()
 
   return (
     <>
       <PageHeader
-        eyebrow="Professional Journey"
-        title="Experience"
-        description="A career dedicated to early years education, SEND support, and creating inclusive learning environments where every child can thrive."
+        eyebrow={heading(headings, 'pageExperience', 'badge')}
+        title={heading(headings, 'pageExperience', 'title')}
+        description={heading(headings, 'pageExperience', 'description')}
       />
 
       <div className="container-custom py-16 lg:py-20">

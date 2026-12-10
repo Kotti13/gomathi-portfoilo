@@ -1,17 +1,19 @@
 import React from 'react'
 import Link from 'next/link'
 import { Download } from 'lucide-react'
+import { heading } from '@/lib/headings'
 
 interface DownloadCTASectionProps {
   homePage: any
   settings: any
+  headings?: any
 }
 
-export function DownloadCTASection({ homePage, settings }: DownloadCTASectionProps) {
+export function DownloadCTASection({ homePage, settings, headings }: DownloadCTASectionProps) {
   return (
     <section style={{ background: '#f6f6f6', padding: '6rem 0' }}>
       <div className="container mx-auto px-6 text-center" style={{ maxWidth: '1200px' }}>
-        <div className="badge-dark mb-8 mx-auto inline-flex">Portfolio</div>
+        <div className="badge-dark mb-8 mx-auto inline-flex">{heading(headings, 'homeCta', 'badge')}</div>
         <h2 style={{ fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: 400, color: '#1d1d1d', marginBottom: '1.5rem' }}>
           {homePage?.ctaTitle || 'Ready to explore the full portfolio?'}
         </h2>

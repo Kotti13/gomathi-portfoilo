@@ -1,7 +1,8 @@
+import { heading } from '@/lib/headings'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import { getCaseStudies } from '@/lib/payload-api'
+import { getCaseStudies, getPageHeadings } from '@/lib/payload-api'
 import { getMediaUrl } from '@/lib/utils'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -13,15 +14,16 @@ export const metadata: Metadata = {
 }
 
 export default async function CaseStudiesPage() {
+  const headings = await getPageHeadings()
   const result = await getCaseStudies({ limit: 12 })
   const { docs: caseStudies } = result
 
   return (
     <>
       <PageHeader
-        eyebrow="Impact Stories"
-        title="Case Studies"
-        description="Thoughtful, anonymised accounts of supporting individual children's learning journeys."
+        eyebrow={heading(headings, 'pageCaseStudies', 'badge')}
+        title={heading(headings, 'pageCaseStudies', 'title')}
+        description={heading(headings, 'pageCaseStudies', 'description')}
       />
 
       <div className="container-custom py-12 lg:py-16">

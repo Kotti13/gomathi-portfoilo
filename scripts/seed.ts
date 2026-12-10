@@ -6,6 +6,7 @@
 import 'dotenv/config'
 import { getPayload } from 'payload'
 import config from '../src/payload.config'
+import { HEADING_DEFAULTS } from '../src/lib/headings'
 
 const lexical = (...paragraphs: string[]) => ({
   root: {
@@ -90,6 +91,24 @@ async function main() {
       })
 
   await fillEmpty(payload, 'about-page', { title: 'Educator, Advocate, Lifelong Learner.' })
+
+  // Page headings: fill each empty badge/title/description individually.
+  const ph: any = await payload.findGlobal({ slug: 'page-headings' })
+  const phData: Record<string, Record<string, string>> = {}
+  let phCount = 0
+  for (const [key, def] of Object.entries(HEADING_DEFAULTS) as [string, any][]) {
+    phData[key] = { ...(ph?.[key] || {}) }
+    for (const f of ['badge', 'title', 'description']) {
+      if (def[f] && !phData[key][f]) {
+        phData[key][f] = def[f]
+        phCount++
+      }
+    }
+  }
+  if (phCount > 0) {
+    await payload.updateGlobal({ slug: 'page-headings', data: phData as any })
+    console.log(`seeded page-headings: ${phCount} fields`)
+  } else console.log('skip: page-headings (nothing empty)')
 
   process.exit(0)
 }

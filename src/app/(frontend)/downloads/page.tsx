@@ -1,5 +1,6 @@
+import { heading } from '@/lib/headings'
 import type { Metadata } from 'next'
-import { getDownloads } from '@/lib/payload-api'
+import { getDownloads, getPageHeadings } from '@/lib/payload-api'
 import { getMediaUrl } from '@/lib/utils'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -22,6 +23,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 const CATEGORY_ORDER = ['cv', 'portfolio', 'lesson-plans', 'activities', 'certificates', 'other']
 
 export default async function DownloadsPage() {
+  const headings = await getPageHeadings()
   const all = await getDownloads()
 
   const grouped: Record<string, any[]> = {}
@@ -36,9 +38,9 @@ export default async function DownloadsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Resources"
-        title="Downloads"
-        description="Documents, plans, and resources available to view or download."
+        eyebrow={heading(headings, 'pageDownloads', 'badge')}
+        title={heading(headings, 'pageDownloads', 'title')}
+        description={heading(headings, 'pageDownloads', 'description')}
       />
 
       <div className="container-custom py-12 lg:py-16">

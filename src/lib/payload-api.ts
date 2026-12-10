@@ -23,6 +23,17 @@ export async function getSiteSettings() {
   }
 }
 
+// ── Page Headings ─────────────────────────────────────────────────────────
+
+export async function getPageHeadings() {
+  try {
+    const payload = await getPayloadClient()
+    return await payload.findGlobal({ slug: 'page-headings' })
+  } catch {
+    return null
+  }
+}
+
 // ── Home Page ─────────────────────────────────────────────────────────────
 
 export async function getHomePage() {

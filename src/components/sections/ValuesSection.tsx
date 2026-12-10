@@ -2,6 +2,7 @@
 
 import React, { useRef } from 'react'
 import { gsap, useGSAP } from '@/lib/gsap'
+import { heading } from '@/lib/headings'
 
 const DEFAULT_VALUES = [
   { value: 'Every child deserves to be seen', description: 'I believe every child brings unique strengths and deserves a practitioner who truly sees and responds to them as an individual.', num: '01' },
@@ -10,9 +11,9 @@ const DEFAULT_VALUES = [
   { value: 'Relationships are everything', description: 'Strong partnerships with children, families, and colleagues are the foundation of excellent early years practice.', num: '04' },
 ]
 
-interface ValuesSectionProps { homePage: any }
+interface ValuesSectionProps { homePage: any; headings?: any }
 
-export function ValuesSection({ homePage }: ValuesSectionProps) {
+export function ValuesSection({ homePage, headings }: ValuesSectionProps) {
   const values = homePage?.values?.length > 0 ? homePage.values : DEFAULT_VALUES
 
   const root = useRef<HTMLElement>(null)
@@ -40,7 +41,7 @@ export function ValuesSection({ homePage }: ValuesSectionProps) {
           className="mb-14 grid grid-cols-1 items-start gap-6"
           style={{ gridTemplateColumns: 'auto 1fr' }}
         >
-          <div className="badge-dark">What I Believe</div>
+          <div className="badge-dark">{heading(headings, 'homeValues', 'badge')}</div>
           <div
             style={{
               maxWidth: 450, fontSize: 'clamp(28px, 4vw, 40px)',

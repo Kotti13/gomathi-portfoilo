@@ -3,12 +3,14 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, Clock } from 'lucide-react'
 import { getMediaUrl, AGE_GROUP_LABELS, LEARNING_AREA_LABELS } from '@/lib/utils'
+import { heading } from '@/lib/headings'
 
 interface FeaturedLessonPlansProps {
   lessonPlans: any[]
+  headings?: any
 }
 
-export function FeaturedLessonPlans({ lessonPlans }: FeaturedLessonPlansProps) {
+export function FeaturedLessonPlans({ lessonPlans, headings }: FeaturedLessonPlansProps) {
   if (!lessonPlans?.length) return null
 
   return (
@@ -19,13 +21,13 @@ export function FeaturedLessonPlans({ lessonPlans }: FeaturedLessonPlansProps) {
       <div className="container-custom py-20 lg:py-28">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
-            <span className="section-chip-dark mb-5 block w-fit">Planning</span>
+            <span className="section-chip-dark mb-5 block w-fit">{heading(headings, 'homeLessonPlans', 'badge')}</span>
             <h2
               id="lesson-plans-heading"
               className="text-section-heading"
               style={{ color: 'hsl(var(--foreground-dark))' }}
             >
-              Selected Lesson Plans
+              {heading(headings, 'homeLessonPlans', 'title')}
             </h2>
           </div>
           <Link

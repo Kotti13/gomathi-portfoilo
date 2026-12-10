@@ -23,6 +23,7 @@ import { ContactSubmissions } from './collections/ContactSubmissions'
 import { SiteSettings } from './globals/SiteSettings'
 import { HomePage } from './globals/HomePage'
 import { AboutPage } from './globals/AboutPage'
+import { PageHeadings } from './globals/PageHeadings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -34,7 +35,7 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
   },
   collections: [Users, Media, Experience, Activities, LessonPlans, Videos, CaseStudies, Qualifications, CPD, Downloads, ContactSubmissions],
-  globals: [SiteSettings, HomePage, AboutPage],
+  globals: [SiteSettings, HomePage, AboutPage, PageHeadings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

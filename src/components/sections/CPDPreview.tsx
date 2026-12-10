@@ -1,18 +1,19 @@
 import React from 'react'
 import Link from 'next/link'
 import { formatDate } from '@/lib/utils'
+import { heading } from '@/lib/headings'
 
-interface CPDPreviewProps { cpd: any[] }
+interface CPDPreviewProps { cpd: any[]; headings?: any }
 
-export function CPDPreview({ cpd }: CPDPreviewProps) {
+export function CPDPreview({ cpd, headings }: CPDPreviewProps) {
   if (!cpd?.length) return null
   return (
     <section style={{ background: '#f6f6f6', padding: '6rem 0' }}>
       <div className="container mx-auto px-6" style={{ maxWidth: '1200px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '3.5rem', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
-            <div className="badge-dark mb-6">Ongoing Learning</div>
-            <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, color: '#1d1d1d', margin: 0 }}>Professional Development</h2>
+            <div className="badge-dark mb-6">{heading(headings, 'homeCpd', 'badge')}</div>
+            <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, color: '#1d1d1d', margin: 0 }}>{heading(headings, 'homeCpd', 'title')}</h2>
           </div>
           <Link href="/cpd" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, height: 48, padding: '0 1.5rem', borderRadius: '9999px', border: '1px solid #9c9c9c', color: '#1d1d1d', fontSize: 18, flexShrink: 0 }} className="hover:opacity-70 transition-opacity">
             View all
