@@ -147,7 +147,7 @@ export function HeroSection({ homePage, settings }: HeroProps) {
                 </div>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {['Early Years', 'SEND', 'EYFS', 'Inclusive Learning'].map((tag) => (
+                {(homePage?.heroTags?.length > 0 ? homePage.heroTags.map((t: any) => t.tag) : ['Early Years', 'SEND', 'EYFS', 'Inclusive Learning']).map((tag: string) => (
                   <span
                     key={tag}
                     style={{

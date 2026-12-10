@@ -65,7 +65,7 @@ export default async function HomePage() {
 
       <ExperiencePreview experience={experience.slice(0, 4)} />
 
-      <SpecialismSection />
+      <SpecialismSection homePage={homePage} />
 
       {featuredActivities.length > 0 && (
         <FeaturedActivities activities={featuredActivities} />

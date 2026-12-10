@@ -121,6 +121,37 @@ export const HomePage: GlobalConfig = {
         },
       ],
     },
+    // ── Hero tags ────────────────────────────────────────────────────────
+    {
+      type: 'collapsible',
+      label: '🏷️ Hero Tags',
+      fields: [
+        {
+          name: 'heroTags',
+          type: 'array',
+          label: 'Tags shown on the hero card',
+          fields: [{ name: 'tag', type: 'text', required: true, label: 'Tag' }],
+        },
+      ],
+    },
+    // ── Areas of expertise ───────────────────────────────────────────────
+    {
+      type: 'collapsible',
+      label: '🎯 Areas of Expertise',
+      fields: [
+        { name: 'specialismBadge', type: 'text', label: 'Badge', defaultValue: 'What I Do' },
+        { name: 'specialismTitle', type: 'text', label: 'Heading', defaultValue: 'Areas of Expertise' },
+        {
+          name: 'specialisms',
+          type: 'array',
+          label: 'Expertise Cards',
+          fields: [
+            { name: 'title', type: 'text', required: true, label: 'Title' },
+            { name: 'description', type: 'textarea', label: 'Description' },
+          ],
+        },
+      ],
+    },
     // ── Values ───────────────────────────────────────────────────────────
     {
       type: 'collapsible',

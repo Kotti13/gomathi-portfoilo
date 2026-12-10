@@ -3,14 +3,18 @@
 import React, { useRef } from 'react'
 import { gsap, useGSAP } from '@/lib/gsap'
 
-const SPECIALISMS = [
+export const DEFAULT_SPECIALISMS = [
   { title: 'Early Years Education',    desc: 'Deep expertise in EYFS framework, child-centred practice, and play-based learning for children aged 0–7.', num: '01' },
   { title: 'SEND Support',             desc: 'Identifying and meeting individual learning needs, adapting provision, and working with families and specialists.', num: '02' },
   { title: 'Curriculum Development',   desc: "Designing inclusive, engaging curricula that honour diverse learning styles and build on children's natural curiosity.", num: '03' },
   { title: 'Inclusive Learning',       desc: 'Creating environments where every child — regardless of background, ability, or language — belongs and thrives.', num: '04' },
 ]
 
-export function SpecialismSection() {
+export function SpecialismSection({ homePage }: { homePage?: any }) {
+  const items = (homePage?.specialisms?.length > 0
+    ? homePage.specialisms.map((x: any) => ({ title: x.title, desc: x.description }))
+    : DEFAULT_SPECIALISMS
+  ).map((x: any, i: number) => ({ ...x, num: String(i + 1).padStart(2, '0') }))
   const root = useRef<HTMLElement>(null)
 
   useGSAP(() => {
@@ -33,7 +37,7 @@ export function SpecialismSection() {
       <div className="container mx-auto px-6" style={{ maxWidth: '1200px' }}>
         {/* Header */}
         <div className="mb-14 grid grid-cols-1 items-start gap-6 lg:grid-cols-[auto_1fr]">
-          <div className="badge-white">What I Do</div>
+          <div className="badge-white">{homePage?.specialismBadge || 'What I Do'}</div>
           <div
             style={{
               maxWidth: 545, fontSize: 'clamp(28px, 4vw, 40px)',
@@ -41,13 +45,13 @@ export function SpecialismSection() {
               justifySelf: 'end',
             }}
           >
-            Areas of Expertise
+            {homePage?.specialismTitle || 'Areas of Expertise'}
           </div>
         </div>
 
         {/* Cards — fidora #2b2b2b dark cards */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginTop: '1.5rem' }}>
-          {SPECIALISMS.map((item) => (
+          {items.map((item: any) => (
             <div
               key={item.num}
               className="spec-card"
