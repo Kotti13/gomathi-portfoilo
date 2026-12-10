@@ -49,7 +49,7 @@ export function HeroSection({ homePage, settings }: HeroProps) {
         overflow: 'hidden',
       }}
     >
-      {/* Background image — <img> with object-position top so the face stays in frame */}
+      {/* Background image — <img> cropped so the face sits in the upper third */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={heroImage}
@@ -60,7 +60,7 @@ export function HeroSection({ homePage, settings }: HeroProps) {
         style={{
           position: 'absolute', top: 0, left: 0,
           width: '100%', height: '115%',
-          objectFit: 'cover', objectPosition: 'center top',
+          objectFit: 'cover', objectPosition: 'center 22%',
           zIndex: 0,
         }}
       />
