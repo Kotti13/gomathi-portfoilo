@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useEffect } from 'react'
+import React, { useRef } from 'react'
+import { gsap, useGSAP } from '@/lib/gsap'
 
 const SPECIALISMS = [
   { title: 'Early Years Education',    desc: 'Deep expertise in EYFS framework, child-centred practice, and play-based learning for children aged 0–7.', num: '01' },
@@ -10,25 +11,22 @@ const SPECIALISMS = [
 ]
 
 export function SpecialismSection() {
-  useEffect(() => {
-    let ctx: any
-    ;(async () => {
-      const { gsap } = await import('gsap')
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
-      gsap.registerPlugin(ScrollTrigger)
-      ctx = gsap.context(() => {
-        gsap.from('.spec-card', {
-          y: 30, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out',
-          scrollTrigger: { trigger: '#specialism-section', start: 'top 75%' },
-        })
+  const root = useRef<HTMLElement>(null)
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('.spec-card', {
+        y: 30, autoAlpha: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out',
+        scrollTrigger: { trigger: root.current, start: 'top 75%', once: true },
       })
-    })()
-    return () => ctx?.revert()
-  }, [])
+    })
+  }, { scope: root })
 
   return (
     /* fidora: dark bg #1d1d1d, like WhatWeDo on about page */
     <section
+      ref={root}
       id="specialism-section"
       style={{ background: '#1d1d1d', padding: '6rem 0', minHeight: '100vh', display: 'flex', alignItems: 'center' }}
     >

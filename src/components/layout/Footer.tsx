@@ -57,7 +57,7 @@ export function Footer({ settings }: FooterProps) {
               bottom: 0,
               left: '50%',
               transform: 'translateX(-50%)',
-              fontSize: 'clamp(200px, 30vw, 500px)',
+              fontSize: 'clamp(140px, 19vw, 360px)',
               fontWeight: 400,
               lineHeight: 1,
               color: 'white',
@@ -82,17 +82,16 @@ export function Footer({ settings }: FooterProps) {
           {/* Top section */}
           <div style={{
             marginBottom: '4rem', display: 'flex',
-            flexDirection: 'column', alignItems: 'flex-start',
             justifyContent: 'space-between', gap: '3rem',
           }}
-            className="md:flex-row"
+            className="flex-col items-start md:flex-row"
           >
             <div style={{ maxWidth: 408, fontSize: 'clamp(20px, 2.5vw, 30px)', lineHeight: '45px', color: 'white' }}>
               {name} — dedicated to creating inclusive, nurturing learning environments.
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '4rem' }}
-              className="md:flex-row md:gap-[89px]"
+            <div style={{ display: 'flex', gap: '4rem' }}
+              className="flex-col md:flex-row md:gap-[89px]"
             >
               {/* Navigate */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -152,11 +151,9 @@ export function Footer({ settings }: FooterProps) {
 
           {/* Bottom bar — Terms + Copyright */}
           <div style={{
-            marginBottom: '4rem', display: 'flex',
-            flexDirection: 'column', alignItems: 'flex-start',
-            gap: '6rem',
+            marginBottom: '4rem', display: 'flex', gap: '2rem',
           }}
-            className="sm:flex-row sm:items-end sm:justify-end"
+            className="flex-col items-start sm:flex-row sm:items-end sm:justify-between"
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexShrink: 0, whiteSpace: 'nowrap' }}>
               <Link href="/downloads" style={{ fontSize: 20, color: 'white', letterSpacing: '-0.44px', transition: 'color 0.2s' }} className="hover:opacity-80">
@@ -167,7 +164,7 @@ export function Footer({ settings }: FooterProps) {
                 Contact
               </Link>
             </div>
-            <div style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)', textAlign: 'right', flexShrink: 0 }}>
+            <div style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)', flexShrink: 0 }} className="sm:text-right">
               <p style={{ margin: 0, whiteSpace: 'nowrap' }}>© {year} {name}.</p>
               <p style={{ margin: 0, whiteSpace: 'nowrap' }}>All Rights Reserved.</p>
             </div>

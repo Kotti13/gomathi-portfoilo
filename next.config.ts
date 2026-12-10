@@ -7,14 +7,14 @@ const nextConfig = {
       { pathname: '/images/**' },
     ],
     remotePatterns: [
-      // Cloudinary — profile photos, lesson plan images, media uploads
+      // Vercel Blob — media uploads
       {
         protocol: 'https' as const,
-        hostname: 'res.cloudinary.com',
+        hostname: '*.public.blob.vercel-storage.com',
       },
     ],
   },
-  serverExternalPackages: ['sharp', 'cloudinary'],
+  serverExternalPackages: ['sharp'],
 }
 
 export default withPayload(nextConfig, { devBundleServerPackages: false })

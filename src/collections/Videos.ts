@@ -6,7 +6,7 @@ export const Videos: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'videoSource', 'featured', '_status'],
     description:
-      'Video portfolio. For long videos, use YouTube or Vimeo. Short clips (under 100MB) can be uploaded directly.',
+      'Video portfolio. For long videos, use YouTube or Vimeo. Uploaded files go to Vercel Blob.',
     group: 'Portfolio',
   },
   versions: {
@@ -69,7 +69,7 @@ export const Videos: CollectionConfig = {
       label: 'Uploaded Video File',
       admin: {
         description:
-          '⚠️ Short clips only (recommended under 50MB). For longer recordings, use YouTube or Vimeo instead.',
+          'Upload MP4/WebM/MOV. Large files upload directly to storage; keep under ~500MB for smooth playback.',
         condition: (data) => data.videoSource === 'upload',
       },
     },

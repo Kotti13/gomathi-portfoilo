@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useEffect } from 'react'
+import React, { useRef } from 'react'
+import { gsap, useGSAP } from '@/lib/gsap'
 
 const DEFAULT_VALUES = [
   { value: 'Every child deserves to be seen', description: 'I believe every child brings unique strengths and deserves a practitioner who truly sees and responds to them as an individual.', num: '01' },
@@ -14,25 +15,22 @@ interface ValuesSectionProps { homePage: any }
 export function ValuesSection({ homePage }: ValuesSectionProps) {
   const values = homePage?.values?.length > 0 ? homePage.values : DEFAULT_VALUES
 
-  useEffect(() => {
-    let ctx: any
-    ;(async () => {
-      const { gsap } = await import('gsap')
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
-      gsap.registerPlugin(ScrollTrigger)
-      ctx = gsap.context(() => {
-        gsap.from('.value-card', {
-          y: 30, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out',
-          scrollTrigger: { trigger: '#values-section', start: 'top 75%' },
-        })
+  const root = useRef<HTMLElement>(null)
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('.value-card', {
+        y: 30, autoAlpha: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out',
+        scrollTrigger: { trigger: root.current, start: 'top 75%', once: true },
       })
-    })()
-    return () => ctx?.revert()
-  }, [])
+    })
+  }, { scope: root })
 
   return (
     /* fidora KeyBenefits bg: #F6F6F6, dividers between items */
     <section
+      ref={root}
       id="values-section"
       style={{ background: '#F6F6F6', padding: '6rem 0', minHeight: '100vh', display: 'flex', alignItems: 'center' }}
     >
@@ -56,14 +54,16 @@ export function ValuesSection({ homePage }: ValuesSectionProps) {
 
         {/* Values — fidora KeyBenefits grid with dividers */}
         <div
-          className="grid grid-cols-1 items-start gap-y-8 lg:grid-cols-4"
-          style={{ gap: '3.9375rem' }}
+          className="grid grid-cols-1 items-start gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0"
+
         >
           {values.map((item: any, i: number) => {
-            const isLast = i === values.length - 1
             return (
               <React.Fragment key={i}>
-                <div className="value-card" style={{ display: 'grid', gap: 20 }}>
+                <div
+                  className="value-card lg:border-l lg:border-[#dbdbdb] lg:px-8 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
+                  style={{ display: 'grid', gap: 20 }}
+                >
                   <div style={{ fontSize: 42, fontWeight: 400, color: '#1d1d1d', lineHeight: 1 }}>
                     {item.num || `0${i + 1}`}
                   </div>
@@ -78,14 +78,6 @@ export function ValuesSection({ homePage }: ValuesSectionProps) {
                     )}
                   </div>
                 </div>
-                {/* Fidora: divider between items */}
-                {!isLast && (
-                  <div
-                    className="hidden lg:block"
-                    style={{ width: 1, height: 230, background: '#dbdbdb', alignSelf: 'start', marginTop: 8 }}
-                    aria-hidden="true"
-                  />
-                )}
               </React.Fragment>
             )
           })}

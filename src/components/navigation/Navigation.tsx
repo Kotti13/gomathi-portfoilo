@@ -21,6 +21,8 @@ export function Navigation({ settings, initialTheme = 'transparent' }: NavProps)
   const [siderOpen, setSiderOpen] = useState(false)
   const pathname = usePathname()
   const headerRef = useRef<HTMLElement>(null)
+  // Transparent over the full-bleed hero on the home page only; solid elsewhere
+  const baseTheme: 'transparent' | 'light' | 'dark' = pathname === '/' ? initialTheme : 'light'
   const name = settings?.profileName || 'Gomathi Muthu'
   const linkedin = settings?.linkedin || null
 
@@ -41,7 +43,7 @@ export function Navigation({ settings, initialTheme = 'transparent' }: NavProps)
 
       // Theme: transparent → light after 80% of viewport height
       if (y < window.innerHeight * 0.8) {
-        header.setAttribute('data-theme', initialTheme)
+        header.setAttribute('data-theme', baseTheme)
       } else {
         header.setAttribute('data-theme', 'light')
       }
@@ -63,7 +65,12 @@ export function Navigation({ settings, initialTheme = 'transparent' }: NavProps)
 
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [initialTheme])
+  }, [baseTheme])
+
+  useEffect(() => {
+    headerRef.current?.setAttribute('data-theme', window.scrollY < window.innerHeight * 0.8 ? baseTheme : 'light')
+    headerRef.current?.setAttribute('data-header-hidden', 'false')
+  }, [baseTheme, pathname])
 
   // Lock body scroll when sidebar open
   useEffect(() => {
@@ -84,7 +91,7 @@ export function Navigation({ settings, initialTheme = 'transparent' }: NavProps)
       <header
         id="main_header"
         ref={headerRef}
-        data-theme={initialTheme}
+        data-theme={baseTheme}
         data-header-hidden="false"
         role="banner"
       >

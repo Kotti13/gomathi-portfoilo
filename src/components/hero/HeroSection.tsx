@@ -1,9 +1,10 @@
 'use client'
 
-import React, { useEffect } from 'react'
+import React, { useRef } from 'react'
 import Link from 'next/link'
 import { Download } from 'lucide-react'
 import { getMediaUrl } from '@/lib/utils'
+import { gsap, useGSAP } from '@/lib/gsap'
 
 interface HeroProps {
   homePage: any
@@ -20,33 +21,48 @@ export function HeroSection({ homePage, settings }: HeroProps) {
   const cmsImage = getMediaUrl(homePage?.heroImage || settings?.profileImage)
   const heroImage = cmsImage || STATIC_HERO
 
-  // Fidora hero GSAP — fade-in both title parts
-  useEffect(() => {
-    let ctx: any
-    ;(async () => {
-      const { gsap } = await import('gsap')
-      ctx = gsap.context(() => {
-        const tl = gsap.timeline({ delay: 0.2 })
-        tl.to('.hero-part-1', { opacity: 1, duration: 0.8, ease: 'power2.out' })
-          .to('.hero-part-2', { opacity: 1, duration: 0.8, ease: 'power2.out' }, '-=0.4')
-      })
-    })()
-    return () => ctx?.revert()
-  }, [])
+  const root = useRef<HTMLElement>(null)
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.timeline({ delay: 0.2 })
+        .fromTo('.hero-part-1', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power2.out' })
+        .fromTo('.hero-part-2', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power2.out' }, '-=0.5')
+    })
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      gsap.set('.hero-part-1, .hero-part-2', { autoAlpha: 1 })
+    })
+  }, { scope: root })
 
   return (
     <section
+      ref={root}
       style={{
         position: 'relative',
         minHeight: '100vh',
         width: '100%',
         display: 'flex',
         flexDirection: 'column',
-        backgroundImage: `url(${heroImage})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center top',
+        overflow: 'hidden',
       }}
     >
+      {/* Background image — <img> with object-position top so the face stays in frame */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={heroImage}
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        className="hero-bg"
+        style={{
+          position: 'absolute', top: 0, left: 0,
+          width: '100%', height: '115%',
+          objectFit: 'cover', objectPosition: 'center top',
+          zIndex: 0,
+        }}
+      />
+
       {/* Dark overlay */}
       <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.42)', zIndex: 0 }} />
 
@@ -55,9 +71,10 @@ export function HeroSection({ homePage, settings }: HeroProps) {
         style={{
           position: 'relative', zIndex: 1,
           flex: 1,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          display: 'flex', alignItems: 'center', justifyContent: 'flex-start',
+          width: '100%', maxWidth: 1200, margin: '0 auto',
           padding: '5rem 1.5rem 1.5rem',
-          textAlign: 'center',
+          textAlign: 'left',
         }}
       >
         <h1
@@ -70,10 +87,10 @@ export function HeroSection({ homePage, settings }: HeroProps) {
             margin: 0,
           }}
         >
-          <span className="hero-part-1" style={{ opacity: 0, display: 'block' }}>
+          <span className="hero-part-1" style={{ display: 'block' }}>
             {name.split(' ')[0]},
           </span>
-          <span className="hero-part-2" style={{ opacity: 0, display: 'block' }}>
+          <span className="hero-part-2" style={{ display: 'block' }}>
             {name.split(' ').slice(1).join(' ')}.
           </span>
         </h1>
@@ -92,12 +109,10 @@ export function HeroSection({ homePage, settings }: HeroProps) {
         <div
           style={{
             display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'stretch',
             justifyContent: 'space-between',
             gap: '2rem',
           }}
-          className="md:flex-row md:items-end md:gap-20"
+          className="flex-col items-stretch md:flex-row md:items-end md:gap-20"
         >
 
           {/* ── LEFT: glass credentials card ── order-1 on mobile (shows second), order-1 on desktop (shows left) */}

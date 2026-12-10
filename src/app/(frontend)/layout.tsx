@@ -3,6 +3,7 @@ import { Questrial } from 'next/font/google'
 import '../globals.css'
 import { Navigation } from '@/components/navigation/Navigation'
 import { Footer } from '@/components/layout/Footer'
+import { ScrollAnimations } from '@/components/layout/ScrollAnimations'
 import { getSiteSettings } from '@/lib/payload-api'
 
 // Questrial — exact font used in Fidora
@@ -48,6 +49,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
       </head>
       <body>
         <a href="#main-content" className="skip-link">Skip to main content</a>
+        <ScrollAnimations />
         <Navigation settings={settings} initialTheme="transparent" />
         <main id="main-content" tabIndex={-1}>
           {children}

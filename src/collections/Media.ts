@@ -5,7 +5,7 @@ export const Media: CollectionConfig = {
   admin: {
     useAsTitle: 'alt',
     description:
-      'Central media library. Images, PDFs, and short videos are stored here and served from Cloudflare R2.',
+      'Central media library. Images, PDFs, and short videos are stored here and stored in Vercel Blob.',
     group: 'Media',
   },
   access: {
@@ -66,7 +66,6 @@ export const Media: CollectionConfig = {
     },
   ],
   upload: {
-    // crop and focalPoint not supported on Cloudflare Workers (no sharp)
     crop: false,
     focalPoint: false,
     mimeTypes: [
@@ -79,9 +78,9 @@ export const Media: CollectionConfig = {
       'application/pdf',
       'video/mp4',
       'video/webm',
+      'video/quicktime',
     ],
-    // Recommend using YouTube/Vimeo for large videos
-    // Max 50MB for images/PDFs, 100MB for short video clips
-    // (enforce at infra level; Payload itself uses this as a hint)
+    // Videos upload straight from browser to Vercel Blob (clientUploads), so size is not
+    // limited by serverless body limits.
   },
 }

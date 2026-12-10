@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useEffect } from 'react'
+import React, { useRef } from 'react'
+import { gsap, useGSAP } from '@/lib/gsap'
 
 const DEFAULT_STATS = [
   { value: '10+', label: 'Years Experience', suffix: '' },
@@ -17,32 +18,25 @@ export function StatisticsSection({ statistics }: StatisticsSectionProps) {
   const stats = statistics.length > 0 ? statistics : DEFAULT_STATS
 
   // Fidora-style scroll reveal
-  useEffect(() => {
-    let ctx: any
-    ;(async () => {
-      const { gsap } = await import('gsap')
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
-      gsap.registerPlugin(ScrollTrigger)
-      ctx = gsap.context(() => {
-        gsap.from('.stat-item', {
-          y: 30, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out',
-          scrollTrigger: { trigger: '#stats-section', start: 'top 80%' },
-        })
+  const root = useRef<HTMLElement>(null)
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('.stat-item', {
+        y: 30, autoAlpha: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out',
+        scrollTrigger: { trigger: root.current, start: 'top 75%', once: true },
       })
-    })()
-    return () => ctx?.revert()
-  }, [])
+    })
+  }, { scope: root })
 
   return (
     /* fidora stats bg: bg-neutral-50 */
-    <section id="stats-section" style={{ background: '#f5f5f5', padding: '6rem 0' }}>
+    <section ref={root} id="stats-section" style={{ background: '#f5f5f5', padding: '6rem 0' }}>
       <div className="container mx-auto px-6" style={{ maxWidth: '1200px' }}>
         <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: `repeat(${Math.min(stats.length, 4)}, 1fr)`,
-            gap: 0,
-          }}
+          className="grid grid-cols-2 lg:[grid-template-columns:var(--stat-cols)]"
+          style={{ gap: 0, ['--stat-cols' as any]: `repeat(${Math.min(stats.length, 4)}, 1fr)` }}
         >
           {stats.map((stat, i) => (
             <div
@@ -52,6 +46,7 @@ export function StatisticsSection({ statistics }: StatisticsSectionProps) {
                 display: 'flex', flexDirection: 'column', alignItems: 'center',
                 padding: '2rem 1rem',
                 borderRight: i < stats.length - 1 ? '1px solid #dbdbdb' : 'none',
+                borderBottom: 'none',
                 textAlign: 'center',
               }}
             >

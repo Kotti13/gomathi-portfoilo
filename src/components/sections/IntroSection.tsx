@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useEffect } from 'react'
+import React, { useRef } from 'react'
+import { gsap, useGSAP } from '@/lib/gsap'
 import Link from 'next/link'
 import { RichText } from '@/components/ui/RichText'
 
@@ -12,25 +13,22 @@ export function IntroSection({ homePage }: IntroSectionProps) {
   const title = homePage?.introTitle || 'Putting children at the heart of every decision'
   const defaultText = 'I believe that every child deserves a learning environment that celebrates who they are. My work is grounded in building authentic relationships with children, families, and colleagues.'
 
-  useEffect(() => {
-    let ctx: any
-    ;(async () => {
-      const { gsap } = await import('gsap')
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
-      gsap.registerPlugin(ScrollTrigger)
-      ctx = gsap.context(() => {
-        gsap.from('#intro-content > *', {
-          y: 30, opacity: 0, duration: 0.7, stagger: 0.15, ease: 'power2.out',
-          scrollTrigger: { trigger: '#intro-section', start: 'top 75%' },
-        })
+  const root = useRef<HTMLElement>(null)
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('#intro-content > *', {
+        y: 30, autoAlpha: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out',
+        scrollTrigger: { trigger: root.current, start: 'top 75%', once: true },
       })
-    })()
-    return () => ctx?.revert()
-  }, [])
+    })
+  }, { scope: root })
 
   return (
     /* fidora: min-h-screen, white bg, centered content */
     <section
+      ref={root}
       id="intro-section"
       style={{
         minHeight: '100vh', display: 'flex', alignItems: 'center',

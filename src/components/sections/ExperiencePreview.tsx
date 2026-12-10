@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useEffect } from 'react'
+import React, { useRef } from 'react'
+import { gsap, useGSAP } from '@/lib/gsap'
 import Link from 'next/link'
 import { formatYearRange } from '@/lib/utils'
 
@@ -9,39 +10,24 @@ interface ExperiencePreviewProps {
 }
 
 export function ExperiencePreview({ experience }: ExperiencePreviewProps) {
-  if (!experience?.length) return null
+  const root = useRef<HTMLElement>(null)
 
-  useEffect(() => {
-    let ctx: any
-    ;(async () => {
-      const { gsap } = await import('gsap')
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
-      gsap.registerPlugin(ScrollTrigger)
-
-      // Fidora HowItWorks-style scroll animation
-      ctx = gsap.context(() => {
-        const cards = document.querySelectorAll('.exp-card')
-        gsap.set(cards, { y: -60, opacity: 0 })
-        gsap.set(cards[0], { y: 0, opacity: 1 }) // First always visible
-
-        cards.forEach((card, i) => {
-          if (i === 0) return
-          gsap.to(card, {
-            y: 0, opacity: 1, duration: 0.6, ease: 'power2.out',
-            scrollTrigger: {
-              trigger: '#exp-preview-section',
-              start: `top+=${i * 150} 70%`,
-              toggleActions: 'play none none reverse',
-            },
-          })
-        })
+  useGSAP(() => {
+    if (!root.current) return
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('.exp-card', {
+        y: 40, autoAlpha: 0, duration: 0.6, stagger: 0.15, ease: 'power2.out',
+        scrollTrigger: { trigger: root.current, start: 'top 70%', once: true },
       })
-    })()
-    return () => ctx?.revert()
-  }, [])
+    })
+  }, { scope: root, dependencies: [experience?.length] })
+
+  if (!experience?.length) return null
 
   return (
     <section
+      ref={root}
       id="exp-preview-section"
       style={{ background: '#f6f6f6', padding: '6rem 0', minHeight: '100vh', display: 'flex', alignItems: 'center' }}
     >
