@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useRef } from 'react'
-import { gsap, useGSAP } from '@/lib/gsap'
+import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { MapPin, Calendar, ChevronDown } from 'lucide-react'
 import { RichText } from '@/components/ui/RichText'
 import { formatYearRange } from '@/lib/utils'
@@ -72,6 +72,32 @@ export function Timeline({ experience }: TimelineProps) {
           tl.from(item.querySelector('.tl-year'), { x: -24, autoAlpha: 0, duration: 0.6 }, 0)
             .from(item.querySelector('.tl-dot'), { scale: 0, duration: 0.5, ease: 'back.out(2.2)' }, 0.1)
             .from(item.querySelector('.tl-card'), { y: 40, autoAlpha: 0, duration: 0.7 }, 0.15)
+        })
+
+        // Scroll-spy "stopper": the entry crossing the reading line becomes active.
+        const items = gsap.utils.toArray<HTMLElement>('.tl-item')
+        const setActive = (item: HTMLElement, active: boolean) => {
+          const dot = item.querySelector('.tl-dot')
+          const card = item.querySelector('.tl-card')
+          const year = item.querySelector('.tl-year')
+          gsap.to(dot, { scale: active ? 1.5 : 1, duration: 0.35, ease: 'back.out(2)', overwrite: 'auto' })
+          gsap.to(dot, { boxShadow: active
+              ? '0 0 0 4px hsl(var(--background)), 0 0 0 9px hsl(var(--primary) / 0.25)'
+              : '0 0 0 4px hsl(var(--background)), var(--shadow-md)', duration: 0.35 })
+          gsap.to(card, { x: active ? 6 : 0, boxShadow: active ? '0 14px 36px -14px hsl(var(--primary) / 0.35)' : 'none', duration: 0.35, ease: 'power2.out' })
+          gsap.to(year, { color: active ? 'hsl(var(--primary))' : 'hsl(var(--foreground-subtle))', scale: active ? 1.08 : 1, transformOrigin: 'right center', duration: 0.35 })
+        }
+        items.forEach((item) => {
+          setActive(item, false)
+          ScrollTrigger.create({
+            trigger: item,
+            start: 'top 55%',
+            end: 'bottom 55%',
+            onEnter: () => setActive(item, true),
+            onEnterBack: () => setActive(item, true),
+            onLeave: () => setActive(item, false),
+            onLeaveBack: () => setActive(item, false),
+          })
         })
       })
       mm.add('(prefers-reduced-motion: reduce)', () => {
