@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 
 // Sections that already run their own GSAP timeline.
-const SKIP = '#stats-section, #intro-section, #specialism-section, #values-section, #exp-preview-section, .hero-part-1, .hero-part-2'
+const SKIP = '#stats-section, #intro-section, #specialism-section, #values-section, #exp-preview-section, #timeline-section, .hero-part-1, .hero-part-2'
 
 const REVEAL_SELECTOR = [
   'main h1', 'main h2', 'main h3',
